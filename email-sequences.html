@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCSP Solar: Email Sequences Preview</title>
+<style>
+  :root{--gold:#F8AE42;--gold-deep:#A16207;--navy:#143957;--navy-light:#1F4E75;--sky:#2EA3F2;--cream:#FFF9F0;--border:#E7E2D9;--text:#333;--text2:#666;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Open Sans','Segoe UI',Arial,sans-serif;color:var(--text2);background:#fff;line-height:1.65;font-size:16px;}
+  h1,h2,h3,h4{font-family:'Jost','Futura','Segoe UI',Arial,sans-serif;color:var(--navy);line-height:1.2;}
+  .hero{background:var(--navy);color:#fff;padding:48px 24px;text-align:center;}
+  .hero h1{color:#fff;font-size:34px;margin-bottom:8px;}
+  .hero .accent{color:var(--gold);}
+  .hero p{max-width:640px;margin:0 auto;color:rgba(255,255,255,.85);}
+  .stats{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px;}
+  .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px 18px;font-size:14px;color:#fff;}
+  .stat b{color:var(--gold);}
+  main{max-width:860px;margin:0 auto;padding:40px 20px 80px;}
+  .legend{background:var(--cream);border:1px solid var(--border);border-radius:16px;padding:20px 24px;margin-bottom:40px;font-size:14px;}
+  .legend h3{margin-bottom:8px;font-size:17px;}
+  .legend li{margin-left:20px;margin-bottom:4px;}
+  .sequence{margin-bottom:56px;}
+  .seq-head{border-left:6px solid var(--gold);padding:4px 0 4px 18px;margin-bottom:20px;}
+  .seq-head h2{font-size:26px;}
+  .seq-head .count{font-size:13px;font-weight:600;color:#fff;background:var(--navy);border-radius:999px;padding:3px 12px;vertical-align:middle;margin-left:8px;}
+  .seq-head .who{font-size:14px;margin-top:6px;}
+  .seq-head .note{font-size:14px;color:var(--text2);}
+  .email-card{border:1px solid var(--border);border-radius:16px;margin-bottom:20px;overflow:hidden;box-shadow:0 2px 8px rgba(20,57,87,.06);}
+  .email-head{background:var(--cream);padding:16px 20px;border-bottom:1px solid var(--border);}
+  .email-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+  .pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:#fff;border:1px solid var(--border);color:var(--text2);border-radius:999px;padding:3px 10px;}
+  .pill-id{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .email-subject{font-size:18px;}
+  .email-name{font-size:13px;color:var(--text2);margin-top:2px;}
+  .email-body{padding:20px;background:#fff;}
+  .email-body p{margin-bottom:12px;font-size:15px;}
+  .block{border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:13.5px;font-style:italic;}
+  .block-profile{background:rgba(248,174,66,.12);border:1px dashed var(--gold-deep);color:var(--gold-deep);}
+  .block-callback{background:rgba(46,163,242,.10);border:1px dashed var(--navy-light);color:var(--navy-light);}
+  .block-tag{display:block;font-style:normal;font-weight:700;font-family:monospace;font-size:12px;margin-bottom:4px;}
+  .email-cta{background:#fff;border-top:1px solid var(--border);padding:12px 20px;font-size:13px;font-weight:600;color:var(--gold-deep);}
+  @media(max-width:640px){.hero h1{font-size:26px;}main{padding:24px 14px 60px;}.email-body{padding:14px;}.email-head{padding:12px 14px;}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>SCSP Solar <span class="accent">Email Sequences</span></h1>
+  <p>23 personalized emails across 5 sequences, written in SCSP's warm, family-owned, no-pressure Lowcountry voice.</p>
+  <div class="stats">
+    <span class="stat"><b>23</b> emails</span>
+    <span class="stat"><b>5</b> sequences</span>
+    <span class="stat"><b>10</b> use profile blocks</span>
+    <span class="stat"><b>7</b> use answer callbacks</span>
+    <span class="stat"><b>93</b> content blocks</span>
+  </div>
+</header>
+<main>
+  <div class="legend">
+    <h3>How to read this preview</h3>
+    <ul>
+      <li><b>Gold dashed boxes</b> mark where profile-specific content is injected (5 versions per email, one per Solar Path profile).</li>
+      <li><b>Blue dashed boxes</b> mark answer callbacks that reference the lead's own quiz selections (paraphrased, never quoted).</li>
+      <li>Score bands are internal only. No email ever tells a lead they are "hot," "warm," or "cold."</li>
+      <li>Re-Engagement send days are relative to the end of the lead's main sequence: +3, +10, and +17 days.</li>
+    </ul>
+  </div>
+  
+  <section class="sequence">
+    <div class="seq-head" style="border-left-color:#F8AE42">
+      <h2>Welcome <span class="count">3 emails</span></h2>
+      <p class="who"><strong>Audience:</strong> All leads, immediately after quiz completion</p>
+      <p class="note">Delivers the score value, reveals a profile-specific blindspot, and introduces the consultation softly on Day 5.</p>
+    </div>
+    
+    <article class="email-card">
+      <header class="email-head">
+        <div class="email-meta">
+          <span class="pill pill-id">WELCOME-01</span>
+          <span class="pill">Day 0</span>
+          <span class="pill">all / all</span>
+          <span class="pill">Results Delivery</span>
+        </div>
+        <h4 class="email-subject">Subject: Your Solar Score is in</h4>
+        <p class="email-name">Results + Blindspot Reveal &middot; From: Jonathan at SCSP Solar</p>
+      </header>
+      <div class="email-body"><p>Hi, it's Jonathan from SCSP Solar here in Charleston.</p>
+<p>Thanks for taking the Solar Readiness Quiz. Your score, your Solar Path, and your full breakdown are all on your results page. Before you file that away, I want to hand you the one thing most Lowcountry homeowners never get told.</p>
+<div class="block block-profile"><span class="block-tag">{{profile_block}}</span>Profile-specific content is injected here. See content-blocks.csv for all 5 versions.</div>
+<p>Over the next few days I'll send a few short notes: what your answers actually tell us, what changed with solar incentives in 2026, and what a smart next step looks like for a home like yours. No pressure in any of them. That's kind of our whole thing.</p>
+<p>If you're curious what solar really looks like on homes around here, our portfolio is all real local roofs. No stock photos.</p>
+<p>Jonathan<br>SCSP Solar | Family-owned in Charleston, SC<br>843.235.1035</p></div>
+      <footer class="email-cta">CTA: See real Lowcountry installs: https://scspsolar.com/portfolio/</footer>
+    </article>
+
+    <article class="email-card">
+      <header class="email-head">
+        <div class="email-meta">
+          <span class="pill pill-id">WELCOME-02</span>
+          <span class="pill">Day 2</span>
+          <span class="pill">all / all</span>
+          <span class="pill">Education</span>
+        </div>
+        <h4 class="email-subject">Subject: Your #1 solar obstacle</h4>
+        <p class="email-name">#1 Obstacle + Tip &middot; From: Jonathan at SCSP Solar</p>
+      </header>
+      <div class="email-body"><p>Almost every homeowner has one thing standing between them and a smaller power bill. It's usually not money. It's a question nobody ever answered clearly.</p>
+<div class="block block-callback"><span class="block-tag">{{answer_callback_1}}</span>A snippet referencing the lead's home situation (Q3) is injected here.</div>
+<p>Whatever your sticking point is, it has a boring, factual answer. Roof worries have a warranty answer. Cost worries have a $0-down answer. HOA worries have a paperwork answer. None of them require a salesperson at your kitchen table.</p>
+<div class="block block-profile"><span class="block-tag">{{profile_block}}</span>Profile-specific content is injected here. See content-blocks.csv for all 5 versions.</div>
+<p>When you want the plain-English version of any of it, our FAQ was written for exactly these questions.</p>
+<p>Jonathan<br>SCSP Solar | Family-owned in Charleston, SC<br>843.235.1035</p></div>
+      <footer class="email-cta">CTA: Plain-English answers: https://scspsolar.com/faq/</footer>
+    </article>
+
+    <article class="email-card">
+      <header class="email-head">
+        <div class="email-meta">
+          <span class="pill pill-id">WELCOME-03</span>
+          <span class="pill">Day 5</span>
+          <span class="pill">all / all</span>
+          <span class="pill">Offer</span>
+        </div>
+        <h4 class="email-subject">Subject: A no-pressure next step</h4>
+        <p class="email-name">Soft Offer Intro &middot; From: Jonathan at SCSP Solar</p>
+      </header>
+      <div class="email-body"><p>Quick note today, and a small confession: yes, we do offer a free solar consultation. But it's probably not what you're picturing.</p>
+<p>There's no pitch deck and no countdown timer. We look at your actual electric bill, assess your property, and show you exactly which savings and incentives your home qualifies for in 2026. You leave with real numbers, whether or not you ever call us again.</p>
+<p>We're a family-owned Charleston company. Our reputation is our whole marketing budget, which is why the consultation works the way it does.</p>
+<p>If that sounds useful now, grab a time below. If it sounds useful someday, just keep reading these emails. Both are fine with us.</p>
+<p>Jonathan<br>SCSP Solar | Family-owned in Charleston, SC<br>843.235.1035</p></div>
+      <footer class="email-cta">CTA: Free consultation: https://scspsolar.com/schedule-appointment/</footer>
+    </article>
+  </section>
+  <section class="sequence">
+    <div class="seq-head" style="border-left-color:#3B82F6">
+      <h2>Cold Nurture <span class="count">7 emails</span></h2>
+      <p class="who"><strong>Audience:</strong> Score 0-49 (problem-aware, early)</p>
+      <p class="note">Education-first track: net metering, the 2026 incentive reframe, myth-busting, and a soft offer only at Day 23.</p>
+    </div>
+    
+    <article class="email-card">
+      <header class="email-head">
+        <div class="email-meta">
+          <span class="pill pill-id">COLD-01</span>
+          <span class="pill">Day 1</span>
+          <span class="pill">cold / 0-49</span>
+          <span class="pill">Education</span>
+        </div>
+        <h4 class="email-subject">Subject: How the kWh bank works</h4>
+        <p class="email-name">Education Pt 1: The kWh Bank &middot; From: Jonathan at SCSP Solar</p>
+      </header>
+      <div class="email-body"><p>Most people think solar works like this: sun hits panels, panels power the house, done. The real system is smarter, and it's the reason solar math works in South Carolina.</p>
+<div class="block block-callback"><span class="block-tag">{{answer_callback_1}}</span>A snippet referencing the lead's home situation (Q3) is injected here.</div>
+<p>Here's the mechanism. On a sunny Lowcountry afternoon your panels usually make more power than your house is using. That extra power flows to the grid, and your utility credits it to a kWh bank on your bill. At night, or in a cloudy week, you draw those credits back down. It's called net metering, and it means you're not just cutting a bill. You're pre-paying it with sunshine.</p>
+<p>That's lesson one. Next email covers the part everyone gets wrong about 2026 incentives.</p>
+<p>Jonathan<br>SCSP Solar | Family-owned in Charleston, SC<br>843.235.1035</p></div>
+      <footer class="email-cta">CTA: Net metering explained: https://scspsolar.com/faq/</footer>
+    </article>
+
+    <article class="email-card">
+      <header class="email-head">
+        <div class="email-meta">
+          <span class="pill pill-id">COLD-02</span>
+          <span class="pill">Day 3</span>
+          <span class="pill">cold / 0-49</span>
+          <span class="pill">Education</span>
+        </div>
+        <h4 class="email-subject">Subject: The credit that didn't expire</h4>
+        <p class="email-name">Education Pt 2: You Didn't Miss the Boat &middot; From: Jonathan at SCSP Solar</p>
+      </header>
+      <div class="email-body"><p>You may have heard that the federal solar tax credit ended. That's true. The 30% federal credit expired December 31, 2025, and any company still advertising it is behind on its own homework.</p>
+<p>Here's what almost nobody follows up with: South Carolina's own credit is alive and well. The state's 25% tax credit (form TC-38) covers a quarter of your system cost, up to $3,500 per year, and unused credit carries forward for up to 10 years. On top of that, South Carolina exempts the value solar adds to your home from property tax.</p>
+<p>So no, you didn't miss the boat. The federal boat left. The South Carolina boat is still at the dock, and most of your neighbors don't know it exists.</p>
+<p>If you want the mechanics spelled out, our FAQ covers how the state credit and $0-down structures actually work.</p>
+<p>Jonathan<br>SCSP Solar | Family-owned in Charleston, SC<br>843.235.1035</p></div>
+      <footer class="email-cta">CTA: SC incentives in plain English: https://scspsolar.com/faq/</footer>
+    </article>
+
+    <article class="email-card">
+      <header class="email-head">
+        <div class="email-meta">
+          <span class="pill pill-id">COLD-03</span>
+          <span class="pill">Day 5</span>
+          <span class="pill">cold / 0-49</span>
+          <span class="pill">Myth-Busting</span>
+        </div>
+        <h4 class="email-subject">Subject: 3 solar myths, retired</h4>
+        <p class="email-name">Myths Debunked &middot; From: Jonathan at SCSP Solar</p>
+      </header>
+      <div class="email-body"><p>Three things people around here believe about solar that stopped being true a while ago.</p>
+<p>Myth 1: "Solar is expensive." There are $0-down structures where you pay nothing out of pocket, and for many Lowcountry homes the monthly solar payment lands below the utility bill it replaces. The honest question isn't "can I afford solar," it's "can I afford solar compared to what I'm already paying Dominion."</p>
+<p>Myth 2: "Panels will wreck my roof." A proper install protects the roof, and ours come with a roof warranty against leaks or damage. If an installer won't put that in writing, that tells you something.</p>
+<p>Myth 3: "Hurricanes will destroy them." Modern systems are engineered to coastal wind codes. The equipment on your roof is rated for the same weather your roof already survives every season.</p>
+<p>Want to judge for yourself? Our portfolio is every bit real: local roofs, local weather, local homeowners.</p>
+<p>Jonathan<br>SCSP Solar | Family-owned in Charleston, SC<br>843.235.1035</p></div>
+      <footer class="email-cta">CTA: Judge real installs yourself: https://scspsolar.com/portfolio/</footer>
+    </article>
+
+    <article class="email-card">
+      <header class="email-head">
+        <div class="email-meta">
+          <span class="pill pill-id">COLD-04</span>
+          <span class="pill">Day 8</span>
+          <span class="pill">cold / 0-49</span>
+          <span class="pill">Education</span>
+        </div>
+        <h4 class="email-subject">Subject: The cost of doing nothing</h4>
+        <p class="email-name">Hidden Costs of Waiting &middot; From: Jonathan at SCSP Solar</p>
+      </header>
+      <div class="email-body"><p>Doing nothing about your power bill feels free. It isn't. It just bills you quietly.</p>
+<p>South Carolina electricity rates are up roughly 11% since 2020, and the 2026 increases are being driven by data-center demand you have zero vote in. Every year you wait, the bill you'd be replacing gets bigger, and the do-nothing option gets more expensive.</p>
+<div class="block block-profile"><span class="block-tag">{{profile_block}}</span>Profile-specific content is injected here. See content-blocks.csv for all 5 versions.</div>
+<p>None of this means you should rush. It means the comparison isn't "solar versus free." It's "solar versus whatever Dominion decides next."</p>
+<p>Jonathan<br>SCSP Solar | Family-owned in Charleston, SC<br>843.235.1035</p></div>
+      <footer class="email-cta">CTA: See where rates are heading: https://scspsolar.com/faq/</footer>
+    </article>
+
+    <article class="email-card">
+      <header class="email-head">
+        <div class="email-meta">
+          <span class="pill pill-id">COLD-05</span>
+          <span class="pill">Day 12</span>
+          <span class="pill">cold / 0-49</span>
+          <span class="pill">Case Study</span>
+        </div>
+        <h4 class="email-subject">Subject: A story from the Lowcountry</h4>
+        <p class="email-name">Micro Case Study &middot; From: Jonathan at SCSP Solar</p>
+      </header>
+      <div class="email-body"><p>No theory today. Just a quick story from a real Lowcountry install.</p>
+<div class="block block-profile"><span class="block-tag">{{profile_block}}</span>Profile-specific content is injected here. See content-blocks.csv for all 5 versions.</div>
+<p>Every home in our portfolio has a version of this story, because every system is designed around one specific house and one specific family. That's the part the door-knocker companies skip.</p>
+<p>If you'd like to see more homes like yours, the portfolio is the place to wander.</p>
+<p>Jonathan<br>SCSP Solar | Family-owned in Charleston, SC<br>843.235.1035</p></div>
+      <footer class="email-cta">CTA: Browse real local roofs: https://scspsolar.com/portfolio/</footer>
+    </article>
+
+    <article class="email-card">
+      <header class="email-head">
+        <div class="email-meta">
+          <span class="pill pill-id">COLD-06</span>
+          <span class="pill">Day 17</span>
+          <span class="pill">cold / 0-49</span>
+          <span class="pill">Vision</span>
+        </div>
+        <h4 class="email-subject">Subject: Picture next July</h4>
+        <p class="email-name">What Changes When It's Solved &middot; From: Jonathan at SCSP Solar</p>
+      </header>
+      <div class="email-body"><p>Try a small thought experiment with me. It's next July. The AC is doing what Julys make it do. But this time, your energy situation is handled.</p>
+<div class="block block-callback"><span class="block-tag">{{answer_callback_2}}</span>A snippet referencing the lead's stated motivation (Q1) is injected here.</div>
+<div class="block block-profile"><span class="block-tag">{{profile_block}}</span>Profile-specific content is injected here. See content-blocks.csv for all 5 versions.</div>
+<p>That picture isn't a fantasy, and it isn't instant either. Systems get designed, permitted, and approved before they get switched on. Which is exactly why the homeowners enjoying that July started thinking about it in months like this one.</p>
+<p>Jonathan<br>SCSP Solar | Family-owned in Charleston, SC<br>843.235.1035</p></div>
+      <footer class="email-cta">CTA: How it all works: https://scspsolar.com/faq/</footer>
+    </article>
+
+    <article class="email-card">
+      <header class="email-head">
+        <div class="email-meta">
+          <span class="pill pill-id">COLD-07</span>
+          <span class="pill">Day 23</span>
+          <span class="pill">cold / 0-49</span>
+          <span class="pill">Check-In</span>
+        </div>
+        <h4 class="email-subject">Subject: Checking in, no pressure</h4>
+        <p class="email-name">Soft Check-In + Offer &middot; From: Jonathan at SCSP Solar</p>
+      </header>
+      <div class="email-body"><p>Just checking in. You've had a few weeks of solar education from us, and I promised these emails would never turn into a pressure campaign. They won't.</p>
+<p>So here's the honest state of things. If solar is still a someday idea for you, keep the emails, keep the FAQ link, and we'll be here when someday arrives.</p>
+<p>If you've gotten curious enough to want real numbers for your actual house, that's what the free consultation is for. We review your bill, assess your property, and show you exactly what your home qualifies for. You keep the numbers either way.</p>
+<p>Whichever lane you're in, thanks for reading this far. Most companies never earn that.</p>
+<p>Jonathan<br>SCSP Solar | Family-owned in Charleston, SC<br>843.235.1035</p></div>
+      <footer class="email-cta">CTA: Free consultation: https://scspsolar.com/schedule-appointment/</footer>
+    </article>
+  </section>
+  <section class="sequence">
+    <div class="seq-head" style="border-left-color:#F59E0B">
+      <h2>Warm Activation <span class="count">6 emails</span></h2>
+      <p class="who"><strong>Audience:</strong> Score 50-79 (actively considering)</p>
+      <p class="note">Proof and objection handling, moving to a clear consultation offer at Day 11.</p>
+    </div>
+    
+    <article class="email-card">
+      <header class="email-head">
+        <div class="email-meta">
+          <span class="pill pill-id">WARM-01</span>
+          <span class="pill">Day 1</span>
+          <span class="pill">warm / 50-79</span>
+          <span class="pill">Personal Insight</span>
+        </div>
+        <h4 class="email-subject">Subject: About your quiz answers</h4>
+        <p class="email-name">Based on Your Answers &middot; From: Jonathan at SCSP Solar</p>
+      </header>
+      <div class="email-body"><p>I read quiz results the way a mechanic listens to an engine, and yours had a distinct sound: you're further along than most people who take this quiz.</p>
+<div class="block block-callback"><span class="block-tag">{{answer_callback_1}}</span>A snippet referencing the lead's home situation (Q3) is injected here.</div>
+<p>That puts you in the group I enjoy writing to most. Not brand new to the idea, not signed up yet, just working through the real questions. The next few emails are built for exactly that: local proof, straight answers to the common what-ifs, and then a clear next step when you're ready for one.</p>
+<p>If a specific question is already bugging you, don't wait for my emails. The FAQ probably answers it today.</p>
+<p>Jonathan<br>SCSP Solar | Family-owned in Charleston, SC<br>843.235.1035</p></div>
+      <footer class="email-cta">CTA: Your questions, answered: https://scspsolar.com/faq/</footer>
+    </article>
+
+    <article class="email-card">
+      <header class="email-head">
+        <div class="email-meta">
+          <span class="pill pill-id">WARM-02</span>
+          <span class="pill">Day 3</span>
+          <span class="pill">warm / 50-79</span>
+          <span class="pill">Case Study</span>
+        </div>
+        <h4 class="email-subject">Subject: One roof in Charleston</h4>
+        <p class="email-name">Case Study &middot; From: Jonathan at SCSP Solar</p>
+      </header>
+      <div class="email-body"><p>Let me tell you about one install, because it answers the question most people are quietly asking: "what is this actually like?"</p>
+<div class="block block-profile"><span class="block-tag">{{profile_block}}</span>Profile-specific content is injected here. See content-blocks.csv for all 5 versions.</div>
+<p>The pattern behind that story is the same on every job: SCSP handles the design, the permits, the HOA application if there is one, and the utility paperwork through final approval. Customers mostly describe the process with words like "seamless" and mention being kept informed the whole way. One of our installs got the town inspector raving about the craftsmanship.</p>
+<p>Real homes, real neighbors, real photos in the portfolio if you want to keep looking.</p>
+<p>Jonathan<br>SCSP Solar | Family-owned in Charleston, SC<br>843.235.1035</p></div>
+      <footer class="email-cta">CTA: See the portfolio: https://scspsolar.com/portfolio/</footer>
+    </article>
+
+    <article class="email-card">
+      <header class="email-head">
+        <div class="email-meta">
+          <span class="pill pill-id">WARM-03</span>
+          <span class="pill">Day 5</span>
+          <span class="pill">warm / 50-79</span>
+          <span class="pill">Objection Handling</span>
+        </div>
+        <h4 class="email-subject">Subject: Your biggest what-if</h4>
+        <p class="email-name">Objection Handler &middot; From: Jonathan at SCSP Solar</p>
+      </header>
+      <div class="email-body"><p>Everyone considering solar carries around one big what-if. It sits in the back of your head and quietly votes no. Today I want to answer yours directly.</p>
+<div class="block block-profile"><span class="block-tag">{{profile_block}}</span>Profile-specific content is injected here. See content-blocks.csv for all 5 versions.</div>
+<p>Here's the thing about solar what-ifs: they all have specific, checkable answers. Warranties are written down. State credits have form numbers. HOA approvals have a track record. The gap between "I'm worried about X" and "X is handled" is usually one honest conversation.</p>
+<p>The FAQ handles the most common ones in plain English. And if your what-if isn't in there, reply to this email and I'll answer it myself.</p>
+<p>Jonathan<br>SCSP Solar | Family-owned in Charleston, SC<br>843.235.1035</p></div>
+      <footer class="email-cta">CTA: Every what-if, answered: https://scspsolar.com/faq/</footer>
+    </article>
+
+    <article class="email-card">
+      <header class="email-head">
+        <div class="email-meta">
+          <span class="pill pill-id">WARM-04</span>
+          <span class="pill">Day 8</span>
+          <span class="pill">warm / 50-79</span>
+          <span class="pill">Social Proof</span>
+        </div>
+        <h4 class="email-subject">Subject: What your neighbors say</h4>
+        <p class="email-name">Social Proof &middot; From: Jonathan at SCSP Solar</p>
+      </header>
+      <div class="email-body"><p>You shouldn't take a solar company's word for how good they are. So here's what other people say about us instead.</p>
+<p>SCSP Solar is rated 4.51 out of 5 on SolarReviews, ranked #1 in Charleston. We've had zero complaints with the BBB. One town inspector went out of his way to praise the craftsmanship on an install: clean electrical routing, nothing sloppy on the roof.</p>
+<p>Customers talk about the process more than the panels. Being kept informed at every step. HOA approval handled for them. Installs wrapped in a single day. That's what family-owned looks like when the family's name is on every job.</p>
+<p>The portfolio has the receipts: real installs on real Lowcountry homes, including plenty in HOA neighborhoods.</p>
+<p>Jonathan<br>SCSP Solar | Family-owned in Charleston, SC<br>843.235.1035</p></div>
+      <footer class="email-cta">CTA: See their roofs: https://scspsolar.com/portfolio/</footer>
+    </article>
+
+    <article class="email-card">
+      <header class="email-head">
+        <div class="email-meta">
+          <span class="pill pill-id">WARM-05</span>
+          <span class="pill">Day 11</span>
+          <span class="pill">warm / 50-79</span>
+          <span class="pill">Offer</span>
+        </div>
+        <h4 class="email-subject">Subject: Ready when you are</h4>
+        <p class="email-name">Clear Offer &middot; From: Jonathan at SCSP Solar</p>
+      </header>
+      <div class="email-body"><p>You've had the education, the proof, and the what-if answers. Today I'll just make the offer plainly.</p>
+<div class="block block-callback"><span class="block-tag">{{answer_callback_2}}</span>A snippet referencing the lead's stated motivation (Q1) is injected here.</div>
+<p>The free consultation works like this: we review your electric bill, assess your property, and build the picture for your specific home. What a right-sized system looks like, which 2026 incentives you qualify for, and what the honest payback math says. It's free, it's local, and there's no pressure baked in anywhere.</p>
+<p>You leave with your real numbers. What you do with them is entirely up to you.</p>
+<p>Jonathan<br>SCSP Solar | Family-owned in Charleston, SC<br>843.235.1035</p></div>
+      <footer class="email-cta">CTA: Book your free consultation: https://scspsolar.com/schedule-appointment/</footer>
+    </article>
+
+    <article class="email-card">
+      <header class="email-head">
+        <div class="email-meta">
+          <span class="pill pill-id">WARM-06</span>
+          <span class="pill">Day 15</span>
+          <span class="pill">warm / 50-79</span>
+          <span class="pill">Vision</span>
+        </div>
+        <h4 class="email-subject">Subject: Before and after solar</h4>
+        <p class="email-name">Before / After &middot; From: Jonathan at SCSP Solar</p>
+      </header>
+      <div class="email-body"><p>The best way I know to explain solar isn't specs. It's the before and after.</p>
+<div class="block block-profile"><span class="block-tag">{{profile_block}}</span>Profile-specific content is injected here. See content-blocks.csv for all 5 versions.</div>
+<p>The house doesn't change. The family doesn't change. What changes is the relationship with the power bill: from something that happens to you every month into something you decided.</p>
+<p>Whenever you're ready to see your own before-and-after numbers, the free consultation is where that starts.</p>
+<p>Jonathan<br>SCSP Solar | Family-owned in Charleston, SC<br>843.235.1035</p></div>
+      <footer class="email-cta">CTA: Start your after: https://scspsolar.com/schedule-appointment/</footer>
+    </article>
+  </section>
+  <section class="sequence">
+    <div class="seq-head" style="border-left-color:#1E8E3E">
+      <h2>Hot Path <span class="count">4 emails</span></h2>
+      <p class="who"><strong>Audience:</strong> Score 80-100 (ready to act)</p>
+      <p class="note">Direct consultation path with honest urgency only: process timelines, install calendar, and TC-38 tax-year mechanics. No fake scarcity.</p>
+    </div>
+    
+    <article class="email-card">
+      <header class="email-head">
+        <div class="email-meta">
+          <span class="pill pill-id">HOT-01</span>
+          <span class="pill">Day 1</span>
+          <span class="pill">hot / 80-100</span>
+          <span class="pill">Offer</span>
+        </div>
+        <h4 class="email-subject">Subject: Let's look at your roof</h4>
+        <p class="email-name">Direct CTA &middot; From: Jonathan at SCSP Solar</p>
+      </header>
+      <div class="email-body"><p>I'll skip the warm-up. Your quiz answers show someone who's done thinking about whether to look into solar and is ready to find out what's actually possible.</p>
+<div class="block block-callback"><span class="block-tag">{{answer_callback_1}}</span>A snippet referencing the lead's home situation (Q3) is injected here.</div>
+<p>The right next step is a free consultation. We review your bill, assess your property, and show you exactly which savings and incentives your home qualifies for. Real numbers for your real roof, from a family-owned local company, with zero door-knocker energy.</p>
+<p>Grab a time below, or just call us at 843.235.1035. Either way, you'll be talking to someone in Charleston, not a call center.</p>
+<p>Jonathan<br>SCSP Solar | Family-owned in Charleston, SC<br>843.235.1035</p></div>
+      <footer class="email-cta">CTA: Book your free consultation: https://scspsolar.com/schedule-appointment/</footer>
+    </article>
+
+    <article class="email-card">
+      <header class="email-head">
+        <div class="email-meta">
+          <span class="pill pill-id">HOT-02</span>
+          <span class="pill">Day 3</span>
+          <span class="pill">hot / 80-100</span>
+          <span class="pill">Case Study</span>
+        </div>
+        <h4 class="email-subject">Subject: From quiz to switched on</h4>
+        <p class="email-name">Fast-Track Case Study &middot; From: Jonathan at SCSP Solar</p>
+      </header>
+      <div class="email-body"><p>Since you're moving quickly, here's what quickly actually looks like with us.</p>
+<div class="block block-profile"><span class="block-tag">{{profile_block}}</span>Profile-specific content is injected here. See content-blocks.csv for all 5 versions.</div>
+<p>The speed comes from doing everything in-house: design, engineering, permits, HOA approval, utility paperwork, and the install itself, often completed in a single day. You make one decision. We handle the rest through the moment your system is energized and the savings start.</p>
+<p>Your consultation is the first domino. It's free, and it's the only step that needs anything from you.</p>
+<p>Jonathan<br>SCSP Solar | Family-owned in Charleston, SC<br>843.235.1035</p></div>
+      <footer class="email-cta">CTA: Start your build: https://scspsolar.com/schedule-appointment/</footer>
+    </article>
+
+    <article class="email-card">
+      <header class="email-head">
+        <div class="email-meta">
+          <span class="pill pill-id">HOT-03</span>
+          <span class="pill">Day 6</span>
+          <span class="pill">hot / 80-100</span>
+          <span class="pill">Urgency</span>
+        </div>
+        <h4 class="email-subject">Subject: A word about timing</h4>
+        <p class="email-name">Honest Urgency &middot; From: Jonathan at SCSP Solar</p>
+      </header>
+      <div class="email-body"><p>I don't do fake countdowns, so here's the real timing math instead. Three honest clocks are ticking, none of them invented by a marketing department.</p>
+<p>Clock one: process time. Between design, permitting, and utility interconnection approval, a system takes weeks to months from yes to switched on. Homeowners who want solar working by peak summer or ready before hurricane season need to start well before either arrives.</p>
+<p>Clock two: the install calendar. We're a local crew, not a national mill, and our schedule fills in season. Earlier conversations get earlier install dates. That's just arithmetic.</p>
+<p>Clock three: the tax year. South Carolina's 25% credit is capped at $3,500 per year with a 10-year carry-forward, and when your system goes live determines which tax year starts that clock. Finishing this year versus next changes when your first credit lands.</p>
+<p>No pressure, just calendars. When you're ready, we'll find you the earliest slot that works.</p>
+<p>Jonathan<br>SCSP Solar | Family-owned in Charleston, SC<br>843.235.1035</p></div>
+      <footer class="email-cta">CTA: Get on the calendar: https://scspsolar.com/schedule-appointment/</footer>
+    </article>
+
+    <article class="email-card">
+      <header class="email-head">
+        <div class="email-meta">
+          <span class="pill pill-id">HOT-04</span>
+          <span class="pill">Day 9</span>
+          <span class="pill">hot / 80-100</span>
+          <span class="pill">Offer</span>
+        </div>
+        <h4 class="email-subject">Subject: One question left</h4>
+        <p class="email-name">Final Push &middot; From: Jonathan at SCSP Solar</p>
+      </header>
+      <div class="email-body"><p>This is my last scheduled note in this series, so let me boil everything down.</p>
+<div class="block block-callback"><span class="block-tag">{{answer_callback_2}}</span>A snippet referencing the lead's stated motivation (Q1) is injected here.</div>
+<p>Every question you have left has the same answer: it depends on your specific home. Your roof, your usage, your utility. The free consultation exists to replace "it depends" with your actual numbers, in about the time it takes to drink a coffee.</p>
+<p>Book below, or call 843.235.1035 and we'll set it up the old-fashioned way. Either way, you've done the thinking. Let's get you the answer.</p>
+<p>Jonathan<br>SCSP Solar | Family-owned in Charleston, SC<br>843.235.1035</p></div>
+      <footer class="email-cta">CTA: Book your free consultation: https://scspsolar.com/schedule-appointment/</footer>
+    </article>
+  </section>
+  <section class="sequence">
+    <div class="seq-head" style="border-left-color:#143957">
+      <h2>Re-Engagement <span class="count">3 emails</span></h2>
+      <p class="who"><strong>Audience:</strong> All non-converting leads after their sequence ends (Cold days 26/33/40, Warm 18/25/32, Hot 12/19/26)</p>
+      <p class="note">Send days are relative (+3, +10, +17 after sequence end). Gentle, value-first, ends by leaving the door open.</p>
+    </div>
+    
+    <article class="email-card">
+      <header class="email-head">
+        <div class="email-meta">
+          <span class="pill pill-id">REENGAGE-01</span>
+          <span class="pill">Day +3</span>
+          <span class="pill">all / all</span>
+          <span class="pill">Re-Engagement</span>
+        </div>
+        <h4 class="email-subject">Subject: Your score is still here</h4>
+        <p class="email-name">Gentle Return &middot; From: Jonathan at SCSP Solar</p>
+      </header>
+      <div class="email-body"><p>Life gets busy, inboxes fill up, and solar research slides down the list. Totally normal. No guilt here.</p>
+<p>Two quick things while I have you. First, your Solar Readiness Score and profile haven't gone anywhere, and everything we sent you still applies to your home.</p>
+<p>Second, the one thing that did change while you were busy: rates kept doing what rates do. The problem you took the quiz about hasn't gotten smaller on its own.</p>
+<p>No action needed today. Just know the door's open and the research you already did still counts.</p>
+<p>Jonathan<br>SCSP Solar | Family-owned in Charleston, SC<br>843.235.1035</p></div>
+      <footer class="email-cta">CTA: Revisit the basics: https://scspsolar.com/faq/</footer>
+    </article>
+
+    <article class="email-card">
+      <header class="email-head">
+        <div class="email-meta">
+          <span class="pill pill-id">REENGAGE-02</span>
+          <span class="pill">Day +10</span>
+          <span class="pill">all / all</span>
+          <span class="pill">Re-Engagement</span>
+        </div>
+        <h4 class="email-subject">Subject: Kept this for you</h4>
+        <p class="email-name">Saved Resource &middot; From: Jonathan at SCSP Solar</p>
+      </header>
+      <div class="email-body"><p>I set one thing aside for you, based on what your quiz answers said mattered most.</p>
+<div class="block block-profile"><span class="block-tag">{{profile_block}}</span>Profile-specific content is injected here. See content-blocks.csv for all 5 versions.</div>
+<p>Five quiet minutes with that resource will do more for your solar decision than a month of ads. And it asks nothing back: no forms, no calls.</p>
+<p>That's it for today. Short on purpose.</p>
+<p>Jonathan<br>SCSP Solar | Family-owned in Charleston, SC<br>843.235.1035</p></div>
+      <footer class="email-cta">CTA: The FAQ hub: https://scspsolar.com/faq/</footer>
+    </article>
+
+    <article class="email-card">
+      <header class="email-head">
+        <div class="email-meta">
+          <span class="pill pill-id">REENGAGE-03</span>
+          <span class="pill">Day +17</span>
+          <span class="pill">all / all</span>
+          <span class="pill">Re-Engagement</span>
+        </div>
+        <h4 class="email-subject">Subject: We'll leave a light on</h4>
+        <p class="email-name">Door Stays Open &middot; From: Jonathan at SCSP Solar</p>
+      </header>
+      <div class="email-body"><p>This is the last email in this series. We don't believe in chasing people around the internet, so we won't.</p>
+<p>Here's what stays true after the emails stop. We're a family-owned solar company in Charleston. The free consultation stays free. South Carolina's 25% state credit is still active. And your quiz results still describe your home.</p>
+<p>If solar comes back around for you next month or next year, just book a time or call 843.235.1035. We'll pick up right where your results left off.</p>
+<p>Until then, we'll leave a light on. Around here, it's probably solar-powered.</p>
+<p>Jonathan<br>SCSP Solar | Family-owned in Charleston, SC<br>843.235.1035</p></div>
+      <footer class="email-cta">CTA: Whenever you're ready: https://scspsolar.com/schedule-appointment/</footer>
+    </article>
+  </section>
+</main>
+</body>
+</html>

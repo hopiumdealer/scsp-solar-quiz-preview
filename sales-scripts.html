@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Scripts - SCSP Solar Quiz Funnel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-primary: #F8AE42;
+  --color-primary-dark: #E89A28;
+  --color-primary-deep: #A16207;
+  --color-primary-light: #FBCB7E;
+  --color-secondary: #143957;
+  --color-secondary-light: #1F4E75;
+  --color-accent-sky: #2EA3F2;
+  --color-primary-rgb: 248, 174, 66;
+  --color-secondary-rgb: 20, 57, 87;
+  --bg-page: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-alt: #FFF9F0;
+  --bg-muted: #F4F6F8;
+  --bg-dark: #143957;
+  --border-color: #E7E2D9;
+  --text-primary: #333333;
+  --text-heading: #143957;
+  --text-secondary: #666666;
+  --text-muted: #8A8A8A;
+  --text-on-dark: #FFFFFF;
+  --text-on-primary: #333333;
+  --temp-hot: #1E8E3E;
+  --temp-warm: #F59E0B;
+  --temp-cold: #3B82F6;
+  --font-heading: 'Jost', 'Futura', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Open Sans', Arial, sans-serif;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 24px; --radius-full: 999px;
+  --space-xs: 4px; --space-sm: 8px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-xxl: 64px;
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --shadow-md:
+    0 1px 1px rgba(20, 57, 87, 0.05),
+    0 2px 2px rgba(20, 57, 87, 0.05),
+    0 4px 4px rgba(20, 57, 87, 0.04),
+    0 8px 8px rgba(248, 174, 66, 0.05),
+    0 16px 16px rgba(248, 174, 66, 0.04);
+  --shadow-lg:
+    0 1px 1px rgba(20, 57, 87, 0.05),
+    0 2px 2px rgba(20, 57, 87, 0.05),
+    0 4px 4px rgba(20, 57, 87, 0.05),
+    0 8px 8px rgba(20, 57, 87, 0.04),
+    0 16px 16px rgba(248, 174, 66, 0.05),
+    0 24px 24px rgba(248, 174, 66, 0.04);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--font-body); font-size: 17px; line-height: 1.65; color: var(--text-secondary); background: var(--bg-page); }
+h1, h2, h3, h4 { font-family: var(--font-heading); color: var(--text-heading); line-height: 1.2; }
+h1 { font-size: 40px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: var(--space-sm); }
+h2 { font-size: 30px; font-weight: 600; margin-bottom: var(--space-md); }
+h3 { font-size: 20px; font-weight: 600; margin: var(--space-lg) 0 var(--space-sm); }
+h3:first-of-type { margin-top: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--space-lg) var(--space-md) var(--space-xxl); }
+.back-link { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-heading); font-weight: 600; font-size: 15px; color: var(--color-secondary); text-decoration: none; padding: 8px 18px; border: 2px solid var(--color-secondary); border-radius: var(--radius-full); margin-bottom: var(--space-lg); transition: all 0.2s var(--ease-bounce); }
+.back-link:hover { background: var(--color-secondary); color: var(--text-on-dark); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.page-head { background: var(--bg-alt); border: 1px solid var(--border-color); border-radius: var(--radius-xl); padding: var(--space-xl); margin-bottom: var(--space-xl); box-shadow: var(--shadow-md); }
+.page-head p { max-width: 700px; }
+.eyebrow { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; background: var(--color-primary); color: var(--text-on-primary); padding: 6px 14px; border-radius: var(--radius-full); margin-bottom: var(--space-md); }
+section { margin-bottom: var(--space-xxl); }
+.section-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-primary-deep); margin-bottom: var(--space-sm); }
+.temp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
+.temp-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: var(--space-lg); box-shadow: var(--shadow-md); }
+.temp-card.hot { border-top: 5px solid var(--temp-hot); }
+.temp-card.warm { border-top: 5px solid var(--temp-warm); }
+.temp-card.cold { border-top: 5px solid var(--temp-cold); }
+.temp-card .badge { display: inline-block; font-family: var(--font-heading); font-weight: 700; font-size: 13px; letter-spacing: 0.06em; padding: 4px 14px; border-radius: var(--radius-full); color: #fff; margin-bottom: var(--space-sm); }
+.temp-card.hot .badge { background: var(--temp-hot); }
+.temp-card.warm .badge { background: var(--temp-warm); color: #333; }
+.temp-card.cold .badge { background: var(--temp-cold); }
+.temp-card p { font-size: 15px; }
+.temp-card .range { font-family: var(--font-heading); font-weight: 700; font-size: 26px; color: var(--text-heading); }
+.script-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-xl); padding: var(--space-xl); box-shadow: var(--shadow-md); margin-bottom: var(--space-xl); }
+.script-card.hot { border-left: 6px solid var(--temp-hot); }
+.script-card.warm { border-left: 6px solid var(--temp-warm); }
+.script-card.cold { border-left: 6px solid var(--temp-cold); }
+.say { background: var(--bg-alt); border: 1px solid var(--border-color); border-left: 4px solid var(--color-primary); border-radius: var(--radius-md); padding: var(--space-md) var(--space-lg); font-size: 15.5px; color: var(--text-primary); margin: var(--space-sm) 0 var(--space-md); font-style: italic; }
+.say strong { font-style: normal; }
+ul.plain { padding-left: 22px; margin-bottom: var(--space-md); }
+ul.plain li { margin-bottom: 10px; font-size: 16px; }
+.objection { background: var(--bg-muted); border-radius: var(--radius-md); padding: var(--space-md) var(--space-lg); margin-bottom: var(--space-md); }
+.objection .they-say { font-weight: 700; color: var(--text-heading); font-size: 15.5px; margin-bottom: 6px; }
+.objection .you-say { font-size: 15.5px; font-style: italic; color: var(--text-primary); }
+.note { background: var(--bg-alt); border: 1px solid var(--color-primary-light); border-radius: var(--radius-md); padding: var(--space-md) var(--space-lg); font-size: 15px; margin-top: var(--space-md); }
+.table-scroll { overflow-x: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+table { width: 100%; border-collapse: collapse; background: var(--bg-card); font-size: 14.5px; min-width: 680px; }
+th { background: var(--bg-dark); color: var(--text-on-dark); font-family: var(--font-heading); font-weight: 600; text-align: left; padding: 12px 14px; font-size: 13.5px; letter-spacing: 0.03em; }
+td { padding: 12px 14px; border-bottom: 1px solid var(--border-color); vertical-align: top; color: var(--text-secondary); }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: var(--bg-alt); }
+td strong { color: var(--text-heading); }
+td em { color: var(--text-primary); }
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  h1 { font-size: 30px; }
+  h2 { font-size: 25px; }
+  .page-head { padding: var(--space-lg); border-radius: var(--radius-lg); }
+  .temp-grid { grid-template-columns: 1fr; }
+  .script-card { padding: var(--space-lg); border-radius: var(--radius-lg); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="index.html">&#8592; Back to overview</a>
+
+  <div class="page-head">
+    <span class="eyebrow">SCSP Solar &middot; Strategy Pack</span>
+    <h1>Sales Scripts</h1>
+    <p>Conversation frameworks for following up with quiz leads by temperature. These are not word-for-word cold-call scripts. They're guides for the warm, no-pressure conversations that made SCSP's reputation, now armed with each lead's own quiz answers.</p>
+  </div>
+
+  <!-- TEMPERATURE OVERVIEW -->
+  <section>
+    <div class="section-label">Start Here</div>
+    <h2>Know your lead's temperature</h2>
+    <p style="margin-bottom:24px;">Every quiz completion is scored 0-100 and banded internally (leads never see these labels). The band tells you the goal of the conversation before you dial.</p>
+    <div class="temp-grid">
+      <div class="temp-card hot">
+        <span class="badge">HOT</span>
+        <div class="range">80-100</div>
+        <p><strong>Goal: logistics and close.</strong> High bill pain, near-term timeline, often already collected quotes. They want a trustworthy local answer and a firm path forward. Call within 24 hours.</p>
+      </div>
+      <div class="temp-card warm">
+        <span class="badge">WARM</span>
+        <div class="range">50-79</div>
+        <p><strong>Goal: proof and nurture.</strong> Real interest, unresolved objections (cost, roof, HOA, "what if I sell?"). Answer the specific worry, offer proof, keep the door open.</p>
+      </div>
+      <div class="temp-card cold">
+        <span class="badge">COLD</span>
+        <div class="range">0-49</div>
+        <p><strong>Goal: educate and give value.</strong> Problem-aware, early. No pitch. Be the helpful local expert they remember when the timing turns.</p>
+      </div>
+    </div>
+    <div class="note"><strong>Before every call:</strong> pull up their quiz results. You'll see their profile (Bill Slasher, Energy Independent, Storm-Ready Protector, Green Legacy Builder, or Savvy Investor), their score, and their actual answers: summer bill range, timeline, whether they've collected quotes, and their home situation. Use it. Nothing builds trust faster than "you mentioned."</div>
+  </section>
+
+  <!-- HOT SCRIPT -->
+  <section>
+    <div class="section-label">Script 1</div>
+    <h2>HOT leads (80-100): logistics and close</h2>
+    <div class="script-card hot">
+      <h3>Opening</h3>
+      <div class="say">"Hi [Name], this is [Rep] with SCSP Solar here in Charleston. You took our Solar Readiness quiz [yesterday] and came out as <strong>[The Bill Slasher / their profile]</strong>, which honestly fits what you told us: [their summer bill range] in the summer and looking to move [their timeline]. I'm not calling to sell you anything today. I wanted to see if you'd like us to put real numbers to that score, for your actual roof. Do you have two minutes?"</div>
+      <h3>Discovery questions</h3>
+      <ul class="plain">
+        <li><strong>Timeline:</strong> "You said you'd want a system running [as soon as possible / their answer]. Is that still where your head's at, or has anything shifted?"</li>
+        <li><strong>Investment readiness:</strong> "Have you thought about how you'd want to handle it, $0-down financing, a loan, or paying outright? There's no wrong answer, it just changes which numbers we show you."</li>
+        <li><strong>Decision process:</strong> "Who else weighs in on a decision like this at your house? We'd want them at the consultation so nobody has to relay the details secondhand."</li>
+      </ul>
+      <h3>Objection handling</h3>
+      <div class="objection">
+        <div class="they-say">"It's too expensive."</div>
+        <div class="you-say">"Fair, and I'd never tell you it's pocket change. Two things change that math, though. South Carolina still gives you back 25% of the system cost through the state tax credit, up to $3,500 a year with a 10-year carry-forward. And with $0-down financing, most of our customers' monthly solar payment lands below the utility bill it replaces. You're already paying for power. The question is whether the payment builds toward something you own."</div>
+      </div>
+      <div class="objection">
+        <div class="they-say">"I need to think about it."</div>
+        <div class="you-say">"You absolutely should, this is your home. Here's a thought: the consultation is free and it's really just us building your actual numbers, offset, incentives, payback. Then you'd be thinking it over with facts instead of estimates. Would [Tuesday] or [Thursday] work better to get you those numbers?"</div>
+      </div>
+      <div class="objection">
+        <div class="they-say">"I'm not sure solar is right for my house."</div>
+        <div class="you-say">"Your scorecard actually speaks to that. Your Home Fit came in [high/moderate], you own the home, the roof's in good shape, and that AC load you mentioned is exactly what solar offsets best. The consultation is where we confirm it with a real design for your real roof, and if it doesn't pencil, we'll tell you straight. We're local. Our reputation is worth more than any one sale."</div>
+      </div>
+      <h3>Close</h3>
+      <div class="say">"Let's get your free consultation on the calendar. We'll review your bill, look at your roof, and show you exactly which incentives your home qualifies for, no pressure and no obligation. I've got [day/time] or [day/time], which suits you?"</div>
+    </div>
+  </section>
+
+  <!-- WARM SCRIPT -->
+  <section>
+    <div class="section-label">Script 2</div>
+    <h2>WARM leads (50-79): proof and nurture</h2>
+    <div class="script-card warm">
+      <h3>Opening</h3>
+      <div class="say">"Hi [Name], [Rep] from SCSP Solar in Charleston. You took our Solar Readiness quiz recently and came out as <strong>[their profile]</strong>. I'm not calling with a pitch, I promise. Your answers showed real interest but also a couple of open questions, and I'd rather answer those honestly than let you wonder. Got a couple of minutes?"</div>
+      <h3>Discovery</h3>
+      <ul class="plain">
+        <li><strong>Pain exploration:</strong> "What's bugging you most right now, the bill itself, the outages, or just not knowing whether solar makes sense for your place?"</li>
+        <li><strong>Prior solutions:</strong> "Have you looked into anything before, gotten a quote, talked to a door knocker, priced a generator? What put you off?"</li>
+        <li><strong>Ideal outcome:</strong> "If this worked out perfectly, what does that look like a year from now? A smaller bill, lights on through a storm, a better resale story? What matters most?"</li>
+      </ul>
+      <h3>Proof points (use the ones that match their worry)</h3>
+      <ul class="plain">
+        <li><strong>Reputation:</strong> 4.51 out of 5 on SolarReviews, ranked #1 in Charleston, with zero BBB complaints. "We're the company your neighbors actually recommend."</li>
+        <li><strong>Protection:</strong> 25-year equipment warranties, a production guarantee, and a roof-leak warranty. "If we touch your roof, we stand behind your roof."</li>
+        <li><strong>Equipment:</strong> premium partners like Enphase and REC, the same gear we'd put on our own homes, chosen for performance and looks.</li>
+        <li><strong>Process:</strong> we handle permits, utility paperwork, and yes, HOA approvals. We've won those approvals across Charleston-area neighborhoods.</li>
+      </ul>
+      <h3>Nurture paths (pick one, then let go)</h3>
+      <ul class="plain">
+        <li>Worried about cost? "I'll send you our plain-English breakdown of how the SC 25% credit and $0-down financing work together. Read it on your own time."</li>
+        <li>Worried about the roof or looks? "Take a look at our portfolio, every photo is a real Lowcountry roof. Judge the craftsmanship yourself."</li>
+        <li>Storm-motivated? "I'll send our solar + battery outage explainer, what stays on and for how long."</li>
+        <li>Then: "I'll check back in a few weeks. If the timing's ever wrong, tell me and I'll back off. That's a promise."</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- COLD SCRIPT -->
+  <section>
+    <div class="section-label">Script 3</div>
+    <h2>COLD leads (0-49): educate and play the long game</h2>
+    <div class="script-card cold">
+      <h3>No-pressure opening (email or brief call)</h3>
+      <div class="say">"Hi [Name], [Rep] from SCSP Solar. You checked your Solar Readiness Score recently, thanks for that. No pitch here: your answers suggest you're in research mode, and honestly, that's the smart place to start. I just wanted to make sure you got your results and see if any question came up while you were reading them."</div>
+      <h3>Education focus</h3>
+      <ul class="plain">
+        <li>Answer whatever they ask, fully and honestly, even when the honest answer is "solar might not be your best move yet."</li>
+        <li>Correct the big 2026 misconception gently: the federal credit ended, but South Carolina's 25% state credit is very much alive.</li>
+        <li>Explain one concept well per touch: the kWh bank, how $0-down works, what batteries actually do in an outage. One idea sticks; five don't.</li>
+      </ul>
+      <h3>Value demonstration</h3>
+      <ul class="plain">
+        <li>Send the portfolio link: real installs on real Lowcountry homes, not stock photos.</li>
+        <li>Share the July test: "Compare this July's bill to two summers ago. That growth rate is what doing nothing costs."</li>
+        <li>Invite, never push: "If you ever want a free look at your actual numbers, that door's always open. Zero obligation."</li>
+      </ul>
+      <h3>The long game</h3>
+      <p style="font-size:16px;">Cold leads are on the automated Cold Nurture email sequence, so resist the urge to call repeatedly. One helpful human touch, then let the emails educate. When a rate hike hits or a storm knocks the power out, you want SCSP to be the name they already trust. Most of this year's cold leads are next year's consultations.</p>
+    </div>
+  </section>
+
+  <!-- OBJECTIONS TABLE -->
+  <section>
+    <div class="section-label">Reference</div>
+    <h2>Common objections, all temperatures</h2>
+    <div class="table-scroll">
+      <table>
+        <tr><th>They say</th><th>You say</th></tr>
+        <tr>
+          <td><strong>"It's too expensive."</strong></td>
+          <td><em>"You're already paying a power bill that only goes up. With $0-down financing, the solar payment usually lands below it, and South Carolina hands back 25% of the system cost through the state tax credit. Same monthly outflow, but it's building toward something you own."</em></td>
+        </tr>
+        <tr>
+          <td><strong>"I need to think about it."</strong></td>
+          <td><em>"Good, you should. Can I ask what part you want to sit with, the money, the roof, or the timing? Let me get you the exact information for that piece so you're deciding on facts, not guesswork."</em></td>
+        </tr>
+        <tr>
+          <td><strong>"I'm already talking to another company."</strong></td>
+          <td><em>"Compare us, honestly. Here's the difference to look for: we're family-owned and self-funded since 2017, local to Charleston, not a national sales mill hitting a quota. Check who actually shows up for the install, who holds the warranty in year 15, and what their local reviews say. We'll still be down the street."</em></td>
+        </tr>
+        <tr>
+          <td><strong>"It's not the right time."</strong></td>
+          <td><em>"Totally fair. One thing worth knowing while you wait: rates have climbed about 11% since 2020 and installs take a few months with permitting. When the time is right, start a bit before you need it. Meanwhile I'll leave you alone, the emails have the useful stuff."</em></td>
+        </tr>
+        <tr>
+          <td><strong>"The tax credit is gone, I missed my window."</strong></td>
+          <td><em>"The federal one, yes. But South Carolina's own 25% credit is alive and well, up to $3,500 a year with a 10-year carry-forward, and SC exempts solar from property-tax increases. Honestly, most people don't know that, and it's the single most common thing our quiz takers are surprised by."</em></td>
+        </tr>
+      </table>
+    </div>
+  </section>
+</div>
+</body>
+</html>

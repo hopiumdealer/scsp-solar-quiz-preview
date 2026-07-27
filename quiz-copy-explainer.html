@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCSP Solar: Why the Quiz Copy Works</title>
+<style>
+  :root{
+    --gold:#F8AE42; --gold-dark:#E89A28; --gold-deep:#A16207;
+    --navy:#143957; --navy-light:#1F4E75; --sky:#2EA3F2;
+    --cream:#FFF9F0; --muted:#F4F6F8; --border:#E7E2D9;
+    --text:#333333; --text2:#666666;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Open Sans','Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.65;color:var(--text2);background:#fff;}
+  h1,h2,h3,h4,summary{font-family:'Jost','Futura','Segoe UI',Arial,sans-serif;color:var(--navy);}
+  .hero{background:var(--navy);color:#fff;padding:52px 24px;text-align:center;}
+  .hero .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);background:var(--gold);border-radius:999px;padding:6px 16px;margin-bottom:16px;}
+  .hero h1{color:#fff;font-size:34px;line-height:1.15;margin-bottom:10px;}
+  .hero p{max-width:660px;margin:0 auto;color:rgba(255,255,255,.85);}
+  main{max-width:840px;margin:0 auto;padding:40px 20px 80px;}
+  details{border:1px solid var(--border);border-radius:16px;margin-bottom:18px;background:#fff;box-shadow:0 2px 8px rgba(20,57,87,.05);overflow:hidden;}
+  summary{cursor:pointer;list-style:none;padding:20px 24px;font-size:20px;font-weight:600;background:var(--cream);display:flex;align-items:center;gap:12px;}
+  summary::-webkit-details-marker{display:none;}
+  summary .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--text);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  summary .chev{margin-left:auto;color:var(--gold-deep);transition:transform .2s;}
+  details[open] summary .chev{transform:rotate(90deg);}
+  .content{padding:24px;}
+  .content h3{font-size:18px;margin:20px 0 8px;}
+  .content h3:first-child{margin-top:0;}
+  .content p{margin-bottom:12px;}
+  .content ul,.content ol{margin:0 0 12px 22px;}
+  .content li{margin-bottom:6px;}
+  table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:14px;}
+  th{background:var(--navy);color:#fff;text-align:left;padding:9px 12px;font-family:'Jost',Arial,sans-serif;font-weight:600;}
+  td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+  tr:nth-child(even) td{background:var(--muted);}
+  .table-wrap{overflow-x:auto;}
+  .callout{background:var(--cream);border-left:4px solid var(--gold);border-radius:0 12px 12px 0;padding:14px 18px;margin:14px 0;font-size:15px;}
+  .callout.navy{border-left-color:var(--navy);}
+  .example{background:var(--muted);border-radius:12px;padding:14px 18px;margin:10px 0;font-size:15px;font-style:italic;}
+  .example b{font-style:normal;}
+  code{background:var(--muted);border-radius:6px;padding:2px 6px;font-size:13.5px;color:var(--navy);}
+  .pill{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-radius:999px;padding:3px 10px;background:rgba(248,174,66,.18);color:var(--gold-deep);margin-right:4px;}
+  footer{text-align:center;padding:24px;color:var(--text2);font-size:13px;border-top:1px solid var(--border);}
+  @media(max-width:640px){
+    .hero h1{font-size:26px;} summary{font-size:17px;padding:16px;} .content{padding:16px;} main{padding:24px 12px 60px;}
+  }
+  @media print{
+    details{page-break-inside:avoid;border:1px solid #ccc;box-shadow:none;}
+    details:not([open]) .content{display:block;}
+    summary .chev{display:none;}
+    .hero{background:#fff;color:#000;border-bottom:3px solid var(--gold);}
+    .hero h1{color:#000;} .hero p{color:#333;}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="eyebrow">Client Guide &middot; SCSP Solar</span>
+  <h1>Why the Quiz Copy Works</h1>
+  <p>Every question, answer, score, and email in your Solar Readiness Quiz was a deliberate decision. This guide explains the thinking, in plain English, so your team knows exactly what the funnel is doing and why.</p>
+</header>
+<main>
+
+<!-- SECTION 1 -->
+<details open>
+  <summary><span class="num">1</span> Question Rationale: Why These 7 Questions <span class="chev">&#9654;</span></summary>
+  <div class="content">
+    <p>The quiz has one job: help a Lowcountry homeowner figure out whether solar makes sense for them, while quietly telling you how ready they are to buy and what they care about most. Each question earns its place.</p>
+
+    <h3>Q1. "What's really got you thinking about solar right now?"</h3>
+    <p>Opens with motivation, the easiest and most engaging question a person can answer. The five cards map one-to-one to your five customer profiles, so this single answer is the strongest signal for which Solar Path a lead lands on (it counts double in profile assignment). It also fuels email personalization later: emails can open with the reader's own "why."</p>
+
+    <h3>Q2. "What does your monthly power bill look like in the summer?"</h3>
+    <p>A slider about their own bill, not your pricing. Bill size is the single best predictor of solar savings potential, and July framing ("with the AC running") makes it easy to estimate honestly. Higher bills score higher because they signal both pain and payback.</p>
+
+    <h3>Q3. "Which of these sound like your place?"</h3>
+    <p>A tap-everything tag cloud that gathers home facts without feeling like a form: ownership, roof age, storm outages, AC load, resale plans, HOA. These are the physical qualifiers an installer needs, disguised as a 10-second interaction. Every selection also feeds email personalization ("You mentioned you're in an HOA community...").</p>
+
+    <h3>Q4. "How do you feel when you open your power bill?"</h3>
+    <p>An emoji scale measuring emotional temperature. Two people with identical $250 bills can be worlds apart in readiness. Naming the local utilities (Dominion, Berkeley Electric, Santee Cooper) in the helper text proves this quiz was built for the Lowcountry, not copy-pasted from a national template.</p>
+
+    <h3>Q5. "When would you want it up and running?"</h3>
+    <p>The timeline question, phrased hypothetically ("if solar turned out to make real sense...") so nobody feels they're committing to anything. Timeline is the cleanest urgency signal in lead qualification and shapes which email track fits.</p>
+
+    <h3>Q6. "Have you already gotten a solar quote?"</h3>
+    <p>A one-tap behavioral question. Someone who has already collected quotes is shopping, not dreaming. The helper line "Door-knockers count" adds a knowing wink that fits SCSP's anti-pressure brand.</p>
+
+    <h3>Q7. "How big a priority is this in the next 12 months?"</h3>
+    <p>The closing star rating asks for a self-declared priority level. Ending on stated intent means the last thing a lead does before handing over their email is tell you how serious they are.</p>
+
+    <div class="callout">Seven question types are used (cards, slider, tag cloud, emoji scale, multiple choice, toggle, stars) with no repeats. Variety keeps completion rates high: every screen feels new, and the whole quiz takes about two minutes.</div>
+  </div>
+</details>
+
+<!-- SECTION 2 -->
+<details>
+  <summary><span class="num">2</span> Answer Psychology: How the Options Are Written <span class="chev">&#9654;</span></summary>
+  <div class="content">
+    <p>Answer options do quiet work. A few principles run through all of them:</p>
+
+    <h3>Every answer is a safe answer</h3>
+    <p>Helper lines like "No wrong answer" and options like "Just exploring for now" give low-intent visitors a comfortable path through the quiz. A lead who feels judged abandons; a lead who feels understood finishes and converts later through email.</p>
+
+    <h3>Answers speak the customer's language, not the industry's</h3>
+    <p>No kilowatts, no inverter specs. Instead: "My power bill keeps climbing," "Summer AC runs basically nonstop," "When the Lowcountry loses power, I want my lights on." Each option is written the way a homeowner would say it to a neighbor, which makes self-recognition instant.</p>
+
+    <h3>Emotional options are ordered as an escalator</h3>
+    <p>Q4 climbs from "Totally fine with it" to "Fed up. Something has to change." The top step is deliberately strong: people under real bill pressure get to declare it, and that declaration (scored 10 and tagged <code>fed-up</code>) is one of the most predictive signals in the whole quiz.</p>
+
+    <h3>Concrete beats generic</h3>
+    <p>"My roof is under 15 years old" outperforms "My roof is in good condition" because it's checkable and specific. "I'd love it before the next summer bills hit" ties timing to a vivid, local moment rather than an abstract quarter.</p>
+
+    <div class="example"><b>Example:</b> the Q6 helper "Door-knockers count. So do online quotes." does three jobs at once: it clarifies the question, it acknowledges a shared local annoyance, and it positions SCSP as the opposite of the door-knockers.</div>
+  </div>
+</details>
+
+<!-- SECTION 3 -->
+<details>
+  <summary><span class="num">3</span> Scoring Logic: The Number Behind the Score <span class="chev">&#9654;</span></summary>
+  <div class="content">
+    <p>Every answer carries a point value. The maximum across all 7 questions is exactly 100, so the raw score <em>is</em> the final score (no scaling distortion):</p>
+    <p><code>normalized_score = round(raw_score / 100 * 100)</code></p>
+
+    <div class="table-wrap"><table>
+      <tr><th>Question</th><th>Max points</th><th>What it weighs</th></tr>
+      <tr><td>Q1 Motivation</td><td>10</td><td>Why they're here (also drives profile)</td></tr>
+      <tr><td>Q2 Summer bill</td><td>18</td><td>Financial pain and savings potential</td></tr>
+      <tr><td>Q3 Home facts</td><td>14 (capped)</td><td>Physical fit: ownership, roof, usage</td></tr>
+      <tr><td>Q4 Bill feelings</td><td>10</td><td>Emotional urgency</td></tr>
+      <tr><td>Q5 Timeline</td><td>15</td><td>How soon they want it</td></tr>
+      <tr><td>Q6 Quote collected</td><td>15</td><td>Shopping behavior already underway</td></tr>
+      <tr><td>Q7 Priority stars</td><td>18</td><td>Self-declared intent</td></tr>
+    </table></div>
+
+    <p>Notice the weighting: the two heaviest questions (Q2 and Q7, 18 points each) measure bill pain and stated priority, and the behavioral pair (Q5 + Q6, 30 points combined) rewards near-term timelines and active shopping. Someone can love the idea of solar and still score cold if they have a low bill, a distant timeline, and no urgency. That's by design.</p>
+
+    <h3>The three bands (internal only)</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Band</th><th>Score</th><th>What it means</th><th>Where the funnel sends them</th></tr>
+      <tr><td>Hot</td><td>80 to 100</td><td>High pain, near timeline, buying signals</td><td>Consultation booking + Hot Path emails</td></tr>
+      <tr><td>Warm</td><td>50 to 79</td><td>Real interest, unresolved objections</td><td>Education CTA + Warm Activation emails</td></tr>
+      <tr><td>Cold</td><td>0 to 49</td><td>Problem-aware, early</td><td>Portfolio/awareness CTA + Cold Nurture emails</td></tr>
+    </table></div>
+
+    <div class="callout navy">Quiz takers never see the words hot, warm, or cold, and never see a different "quality" of results page. Everyone gets the full value: score, radar chart, profile, insights, and tips. Temperature only changes which call-to-action appears and which email sequence follows.</div>
+
+    <h3>Profile assignment</h3>
+    <p>Separately from the score, every answer carries tags tied to the five profiles. Tags are tallied (Q1 counts double as the stated motivation), and the highest tally wins. Ties break toward the Q1 selection. So the score answers "how ready?" while the profile answers "what kind of buyer?" The two together decide the exact results page and email track.</p>
+  </div>
+</details>
+
+<!-- SECTION 4 -->
+<details>
+  <summary><span class="num">4</span> Email Sequence Strategy: Timing, Subjects, CTAs <span class="chev">&#9654;</span></summary>
+  <div class="content">
+    <p>23 emails across 5 sequences, each matched to how ready the lead is. The design philosophy: value first, honesty always, offers only when they've been earned.</p>
+
+    <div class="table-wrap"><table>
+      <tr><th>Sequence</th><th>Audience</th><th>Emails</th><th>Arc</th></tr>
+      <tr><td>Welcome</td><td>Everyone</td><td>3 (days 0, 2, 5)</td><td>Deliver results, reveal a blindspot, softly introduce the consultation</td></tr>
+      <tr><td>Cold Nurture</td><td>Score 0-49</td><td>7 (days 1 to 23)</td><td>Educate (kWh bank, 2026 incentives), bust myths, show proof, offer gently at day 23</td></tr>
+      <tr><td>Warm Activation</td><td>Score 50-79</td><td>6 (days 1 to 15)</td><td>Personal insight, case study, objection handling, social proof, then a clear offer at day 11</td></tr>
+      <tr><td>Hot Path</td><td>Score 80-100</td><td>4 (days 1 to 9)</td><td>Direct consultation invitation, fast-track proof, honest urgency, final push</td></tr>
+      <tr><td>Re-Engagement</td><td>Non-converters</td><td>3 (+3, +10, +17 after sequence end)</td><td>Gentle return, one saved resource, then leave the door open and stop</td></tr>
+    </table></div>
+
+    <h3>Timing logic</h3>
+    <p>Hot leads hear from you fast and often (4 emails in 9 days) because momentum decays quickly for ready buyers. Cold leads get more space between emails (gaps widen from 2 days to 6) because education takes time and pressure kills trust. Every track front-loads its best content in the first week, when attention is highest.</p>
+
+    <h3>Subject line approach</h3>
+    <p>Short (mostly under 30 characters), curiosity-driven, and never salesy: "The credit that didn't expire," "Picture next July," "One question left." They read like a note from a person, because the sender is a person: Jonathan at SCSP Solar.</p>
+
+    <h3>CTA progression</h3>
+    <p>Every email has exactly one job. Cold emails point to free resources (FAQ, portfolio). Warm emails graduate from resources to the consultation. Hot emails lead with the consultation from day one. And the Hot Path urgency email uses only honest urgency: real permitting timelines, a real install calendar, and real TC-38 tax-year mechanics. No countdown timers, no fake scarcity, because one fabricated deadline would undo everything the brand voice builds.</p>
+
+    <div class="callout">Compliance note: no email, page, or answer anywhere in this funnel presents the 30% federal tax credit as active (it expired December 31, 2025). The incentive story is South Carolina's 25% state credit, which is real, current, and underused by competitors. Being the honest installer in a market of outdated claims is a positioning advantage, not a constraint.</div>
+  </div>
+</details>
+
+<!-- SECTION 5 -->
+<details>
+  <summary><span class="num">5</span> Persuasion Techniques Used (and Where) <span class="chev">&#9654;</span></summary>
+  <div class="content">
+    <p>The funnel uses established persuasion principles, always in service of true claims. Examples from the actual copy:</p>
+
+    <h3><span class="pill">Reciprocity</span> Give real value before asking</h3>
+    <div class="example">The results page delivers a score, a radar breakdown, a hidden insight, and three usable tips before any CTA appears. WELCOME-01 hands over a profile-specific blindspot most installers never explain.</div>
+
+    <h3><span class="pill">Social proof</span> Let neighbors do the talking</h3>
+    <div class="example">"Rated 4.51 out of 5 on SolarReviews and ranked #1 in Charleston. Zero BBB complaints." Plus the town inspector who raved about an install's craftsmanship. All real, all sourced.</div>
+
+    <h3><span class="pill">Authority</span> Specific, cited claims</h3>
+    <div class="example">"Department of Energy and Berkeley Labs research found solar homes sell for roughly $15,000 more and about 20% faster." Numbers with named sources outperform vague superlatives.</div>
+
+    <h3><span class="pill">Loss aversion</span> The cost of doing nothing</h3>
+    <div class="example">COLD-04: "Doing nothing about your power bill feels free. It isn't. It just bills you quietly." Rate-hike data makes waiting a measurable cost rather than a neutral default.</div>
+
+    <h3><span class="pill">Identity</span> Profiles people want to claim</h3>
+    <div class="example">"You're a Bill Slasher" or "You're a Storm-Ready Protector" turns quiz results into an identity, which makes the advice that follows feel personal rather than promotional.</div>
+
+    <h3><span class="pill">Curiosity reframe</span> "You didn't miss the boat"</h3>
+    <div class="example">COLD-02: "The federal boat left. The South Carolina boat is still at the dock." Flips the market's biggest misconception (that incentives are gone) into the funnel's most memorable moment, honestly.</div>
+
+    <h3><span class="pill">Commitment &amp; consistency</span> Small yeses first</h3>
+    <div class="example">Seven easy answers precede the email ask. By then the lead has invested two minutes and wants the payoff, so the capture screen frames email as delivery, not a toll: "Your Solar Readiness Score is ready. Where should we send your full breakdown?"</div>
+
+    <h3><span class="pill">Anti-pressure positioning</span> The trust play</h3>
+    <div class="example">"No salesperson. No pressure." and REENGAGE-03's promise to stop emailing. In a market defined by door-knocker fatigue, restraint itself persuades. It's also simply how SCSP operates.</div>
+  </div>
+</details>
+
+<!-- SECTION 6 -->
+<details>
+  <summary><span class="num">6</span> Customer Segments: Profiles, Traits, and Mapping <span class="chev">&#9654;</span></summary>
+  <div class="content">
+    <p>Five profiles cover the Lowcountry solar market. Each lead is assigned one via answer tags (Q1 counts double), and the profile drives their results page, their recommended services, and 10 of their emails.</p>
+
+    <div class="table-wrap"><table>
+      <tr><th>Segment ID</th><th>Profile</th><th>Characteristics</th><th>Recommended services</th><th>How answers assign it</th></tr>
+      <tr>
+        <td><code>bill-slasher</code></td>
+        <td>The Bill Slasher</td>
+        <td>Budget-driven pragmatist; angry about rate hikes; wants payback math, not philosophy</td>
+        <td>$0 Down Financing &middot; Net Metering &amp; Energy Banking &middot; Residential Installation</td>
+        <td>Q1 "bill keeps climbing"; high Q2 bill bands; Q3 "AC nonstop"; Q4 frustrated/fed up</td>
+      </tr>
+      <tr>
+        <td><code>energy-independent</code></td>
+        <td>The Energy Independent</td>
+        <td>Control-seeker; dislikes utility dependence; values ownership and monitoring</td>
+        <td>Residential Installation &middot; Battery Storage &middot; Custom System Design</td>
+        <td>Q1 "done depending on the utility"</td>
+      </tr>
+      <tr>
+        <td><code>storm-ready-protector</code></td>
+        <td>The Storm-Ready Protector</td>
+        <td>Family-first planner in hurricane country; outage anxiety; generator-curious</td>
+        <td>Battery Storage &middot; Residential Installation &middot; Warranties &amp; Protection</td>
+        <td>Q1 "backup power for hurricane season"; Q3 "we lose power in storms"</td>
+      </tr>
+      <tr>
+        <td><code>green-legacy-builder</code></td>
+        <td>The Green Legacy Builder</td>
+        <td>Values-driven; aesthetics-conscious; community-minded; allergic to greenwashing</td>
+        <td>Custom System Design &middot; Residential Installation &middot; Referral Program</td>
+        <td>Q1 "clean energy my family can be proud of"</td>
+      </tr>
+      <tr>
+        <td><code>savvy-investor</code></td>
+        <td>The Savvy Investor</td>
+        <td>Sees the house as an asset; tax-optimizer; possible sale within 10 years; reads fine print</td>
+        <td>Residential Installation &middot; Tax Credit Guidance (SC state only) &middot; Warranties &amp; Protection</td>
+        <td>Q1 "smart investment"; Q3 "might sell within 10 years"</td>
+      </tr>
+    </table></div>
+
+    <p>Tie-breaking: if two profiles tally equally, the profile matching the Q1 card wins; if still tied, priority runs bill-slasher, then storm-ready-protector, energy-independent, savvy-investor, green-legacy-builder, ordered by prevalence in the local market.</p>
+
+    <div class="callout navy">One operational note for the Savvy Investor services: the live scspsolar.com/taxes/ page still advertises the expired 30% federal credit. Funnel copy references tax guidance for the SC state credit only. We recommend updating that page; it's also a competitive opening, since most rival sites are equally out of date.</div>
+  </div>
+</details>
+
+</main>
+<footer>Prepared for SCSP Solar &middot; Solar Readiness Quiz funnel &middot; July 2026</footer>
+</body>
+</html>

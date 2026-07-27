@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCSP Solar - Quiz Funnel Client Review Package</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-primary: #F8AE42;
+  --color-primary-dark: #E89A28;
+  --color-primary-deep: #A16207;
+  --color-primary-light: #FBCB7E;
+  --color-secondary: #143957;
+  --color-secondary-light: #1F4E75;
+  --color-accent-sky: #2EA3F2;
+  --color-primary-rgb: 248, 174, 66;
+  --color-secondary-rgb: 20, 57, 87;
+  --color-accent-sky-rgb: 46, 163, 242;
+  --bg-page: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-alt: #FFF9F0;
+  --bg-muted: #F4F6F8;
+  --bg-dark: #143957;
+  --border-color: #E7E2D9;
+  --text-primary: #333333;
+  --text-heading: #143957;
+  --text-secondary: #666666;
+  --text-muted: #8A8A8A;
+  --text-on-dark: #FFFFFF;
+  --text-on-primary: #333333;
+  --font-heading: 'Jost', 'Futura', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Open Sans', Arial, sans-serif;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 24px; --radius-full: 999px;
+  --space-xs: 4px; --space-sm: 8px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-xxl: 64px;
+  --ease-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --shadow-md:
+    0 1px 1px rgba(20, 57, 87, 0.05),
+    0 2px 2px rgba(20, 57, 87, 0.05),
+    0 4px 4px rgba(20, 57, 87, 0.04),
+    0 8px 8px rgba(248, 174, 66, 0.05),
+    0 16px 16px rgba(248, 174, 66, 0.04);
+  --shadow-lg:
+    0 1px 1px rgba(20, 57, 87, 0.05),
+    0 2px 2px rgba(20, 57, 87, 0.05),
+    0 4px 4px rgba(20, 57, 87, 0.05),
+    0 8px 8px rgba(20, 57, 87, 0.04),
+    0 16px 16px rgba(248, 174, 66, 0.05),
+    0 24px 24px rgba(248, 174, 66, 0.04);
+  --shadow-xxl:
+    0 2px 4px rgba(20, 57, 87, 0.06),
+    0 4px 8px rgba(20, 57, 87, 0.06),
+    0 8px 16px rgba(20, 57, 87, 0.05),
+    0 16px 32px rgba(20, 57, 87, 0.04),
+    0 24px 48px rgba(248, 174, 66, 0.06),
+    0 32px 64px rgba(248, 174, 66, 0.05),
+    0 48px 96px rgba(248, 174, 66, 0.04);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: var(--font-body); font-size: 17px; line-height: 1.65;
+  color: var(--text-secondary);
+  background:
+    radial-gradient(at 12% 5%, rgba(var(--color-primary-rgb), 0.09) 0px, transparent 45%),
+    radial-gradient(at 90% 30%, rgba(var(--color-accent-sky-rgb), 0.06) 0px, transparent 45%),
+    radial-gradient(at 70% 90%, rgba(var(--color-primary-rgb), 0.07) 0px, transparent 45%),
+    var(--bg-page);
+  background-attachment: fixed;
+}
+.blob { position: fixed; border-radius: 50%; pointer-events: none; filter: blur(70px); z-index: 0; }
+.blob-1 { width: 400px; height: 400px; top: -140px; right: -110px; background: radial-gradient(circle, rgba(var(--color-primary-rgb), 0.15) 0%, transparent 70%); }
+.blob-2 { width: 340px; height: 340px; bottom: -130px; left: -110px; background: radial-gradient(circle, rgba(var(--color-accent-sky-rgb), 0.10) 0%, transparent 70%); }
+.wrap { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: var(--space-xl) var(--space-lg) var(--space-xxl); }
+h1 { font-family: var(--font-heading); font-size: 44px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+.hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-secondary-light) 100%);
+  color: var(--text-on-dark); border-radius: var(--radius-xl);
+  padding: var(--space-xxl) var(--space-xl); margin-bottom: var(--space-xl);
+  box-shadow: var(--shadow-xxl);
+}
+.hero h1 { color: var(--text-on-dark); margin-bottom: var(--space-sm); }
+.hero .biz { color: var(--color-primary); }
+.hero .eyebrow {
+  display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; background: var(--color-primary); color: var(--text-on-primary);
+  padding: 6px 14px; border-radius: var(--radius-full); margin-bottom: var(--space-md);
+}
+.hero p { color: rgba(255,255,255,0.88); font-size: 18px; max-width: 620px; }
+.hero .deco-orb {
+  position: absolute; width: 380px; height: 380px; border-radius: 50%; pointer-events: none;
+  filter: blur(60px); top: -130px; right: -100px;
+  background: radial-gradient(circle, rgba(var(--color-primary-rgb), 0.28) 0%, transparent 70%);
+}
+.intro-note { margin-bottom: var(--space-xl); font-size: 16.5px; }
+.doc-list { display: flex; flex-direction: column; gap: var(--space-md); }
+.doc-card {
+  display: flex; align-items: center; gap: var(--space-lg);
+  background: var(--bg-card); border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl); padding: var(--space-lg);
+  box-shadow: var(--shadow-md); text-decoration: none;
+  transition: transform 0.2s var(--ease-bounce), box-shadow 0.2s var(--ease-bounce), border-color 0.2s var(--ease-bounce);
+  opacity: 0; animation: fadeInUp 0.5s var(--ease-bounce) forwards;
+}
+.doc-card:nth-child(1) { animation-delay: 0.05s; }
+.doc-card:nth-child(2) { animation-delay: 0.1s; }
+.doc-card:nth-child(3) { animation-delay: 0.15s; }
+.doc-card:nth-child(4) { animation-delay: 0.2s; }
+.doc-card:nth-child(5) { animation-delay: 0.25s; }
+.doc-card:nth-child(6) { animation-delay: 0.3s; }
+.doc-card:nth-child(7) { animation-delay: 0.35s; }
+.doc-card:nth-child(8) { animation-delay: 0.4s; }
+.doc-card:nth-child(9) { animation-delay: 0.45s; }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.doc-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--color-primary); }
+.doc-num {
+  flex-shrink: 0; width: 52px; height: 52px; border-radius: 50%;
+  background: var(--color-primary); color: var(--text-on-primary);
+  font-family: var(--font-heading); font-weight: 700; font-size: 22px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 12px rgba(var(--color-primary-rgb), 0.35);
+}
+.doc-body { flex: 1; }
+.doc-body h2 { font-family: var(--font-heading); font-size: 21px; font-weight: 600; color: var(--text-heading); line-height: 1.25; margin-bottom: 2px; }
+.doc-body p { font-size: 15px; color: var(--text-secondary); }
+.doc-arrow {
+  flex-shrink: 0; font-family: var(--font-heading); font-size: 24px; font-weight: 700;
+  color: var(--color-primary-deep);
+  transition: transform 0.2s var(--ease-bounce);
+}
+.doc-card:hover .doc-arrow { transform: translateX(6px); }
+footer { text-align: center; font-size: 14px; color: var(--text-muted); margin-top: var(--space-xxl); padding-top: var(--space-lg); border-top: 1px solid var(--border-color); }
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  h1 { font-size: 30px; }
+  .wrap { padding: var(--space-lg) var(--space-md) var(--space-xl); }
+  .hero { padding: var(--space-xl) var(--space-lg); border-radius: var(--radius-lg); }
+  .doc-card { gap: var(--space-md); padding: var(--space-md); }
+  .doc-num { width: 42px; height: 42px; font-size: 18px; }
+  .doc-body h2 { font-size: 18px; }
+  .blob { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .doc-card { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="deco-orb"></div>
+    <span class="eyebrow">Client Review Package</span>
+    <h1><span class="biz">SCSP Solar</span><br>Your Solar Readiness Quiz Funnel</h1>
+    <p>Everything behind "What's Your Solar Readiness Score?" &mdash; the research, the copy, the emails, and the growth strategy. Start with the walkthrough, then explore in any order.</p>
+  </header>
+
+  <p class="intro-note">Nine documents, built for your review. Each one opens in this same window; use the back link at the top of any page to return here.</p>
+
+  <nav class="doc-list">
+    <a class="doc-card" href="walkthrough.html">
+      <span class="doc-num">1</span>
+      <span class="doc-body">
+        <h2>Quiz Funnel Walkthrough</h2>
+        <p>The guided tour: how the funnel works end to end, what your leads experience, and how to use what it delivers.</p>
+      </span>
+      <span class="doc-arrow">&#8594;</span>
+    </a>
+    <a class="doc-card" href="research.html">
+      <span class="doc-num">2</span>
+      <span class="doc-body">
+        <h2>Research Report</h2>
+        <p>The market intelligence underneath it all: your customer segments, competitor landscape, keyword opportunities, and brand voice.</p>
+      </span>
+      <span class="doc-arrow">&#8594;</span>
+    </a>
+    <a class="doc-card" href="email-sequences.html">
+      <span class="doc-num">3</span>
+      <span class="doc-body">
+        <h2>Email Sequences</h2>
+        <p>All 23 emails across 5 sequences &mdash; welcome, nurture, activation, hot path, and re-engagement &mdash; written in your voice and personalized to each lead.</p>
+      </span>
+      <span class="doc-arrow">&#8594;</span>
+    </a>
+    <a class="doc-card" href="quiz-copy-explainer.html">
+      <span class="doc-num">4</span>
+      <span class="doc-body">
+        <h2>Quiz Copy Explainer</h2>
+        <p>Every question, answer, and results-page line &mdash; plus the reasoning behind each copy decision.</p>
+      </span>
+      <span class="doc-arrow">&#8594;</span>
+    </a>
+    <a class="doc-card" href="content-blocks-explainer.html">
+      <span class="doc-num">5</span>
+      <span class="doc-body">
+        <h2>Content Blocks Explainer</h2>
+        <p>How the email personalization engine works: profile blocks and answer callbacks that make every email feel hand-written.</p>
+      </span>
+      <span class="doc-arrow">&#8594;</span>
+    </a>
+    <a class="doc-card" href="ways-to-grow.html">
+      <span class="doc-num">6</span>
+      <span class="doc-body">
+        <h2>Ways to Grow</h2>
+        <p>What's included in your build today, and the growth add-ons available when you're ready for more.</p>
+      </span>
+      <span class="doc-arrow">&#8594;</span>
+    </a>
+    <a class="doc-card" href="ad-strategy.html">
+      <span class="doc-num">7</span>
+      <span class="doc-body">
+        <h2>Ad Strategy</h2>
+        <p>Ready-to-run Google, Facebook, and Instagram ad variations pointing traffic at your quiz.</p>
+      </span>
+      <span class="doc-arrow">&#8594;</span>
+    </a>
+    <a class="doc-card" href="social-content.html">
+      <span class="doc-num">8</span>
+      <span class="doc-body">
+        <h2>Social Content Calendar</h2>
+        <p>A 30-day content calendar and platform strategy to keep the quiz in front of Lowcountry homeowners.</p>
+      </span>
+      <span class="doc-arrow">&#8594;</span>
+    </a>
+    <a class="doc-card" href="sales-scripts.html">
+      <span class="doc-num">9</span>
+      <span class="doc-body">
+        <h2>Sales Scripts</h2>
+        <p>Hot, warm, and cold conversation frameworks so every follow-up call matches how ready the lead actually is.</p>
+      </span>
+      <span class="doc-arrow">&#8594;</span>
+    </a>
+  </nav>
+
+  <footer>
+    SCSP Solar &middot; Quiz Funnel Client Review Package &middot; July 2026<br>
+    Family-owned in Charleston, SC &middot; The power is in your hands.
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCSP Solar: How Email Personalization Works</title>
+<style>
+  :root{
+    --gold:#F8AE42; --gold-dark:#E89A28; --gold-deep:#A16207;
+    --navy:#143957; --navy-light:#1F4E75; --sky:#2EA3F2;
+    --cream:#FFF9F0; --muted:#F4F6F8; --border:#E7E2D9;
+    --text:#333333; --text2:#666666;
+    --yes:#1E8E3E; --no:#8A8A8A;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Open Sans','Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.65;color:var(--text2);background:#fff;}
+  h1,h2,h3,h4,summary{font-family:'Jost','Futura','Segoe UI',Arial,sans-serif;color:var(--navy);}
+  .hero{background:var(--navy);color:#fff;padding:52px 24px;text-align:center;}
+  .hero .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);background:var(--gold);border-radius:999px;padding:6px 16px;margin-bottom:16px;}
+  .hero h1{color:#fff;font-size:34px;line-height:1.15;margin-bottom:10px;}
+  .hero p{max-width:680px;margin:0 auto;color:rgba(255,255,255,.85);}
+  main{max-width:860px;margin:0 auto;padding:40px 20px 80px;}
+  details{border:1px solid var(--border);border-radius:16px;margin-bottom:18px;background:#fff;box-shadow:0 2px 8px rgba(20,57,87,.05);overflow:hidden;}
+  summary{cursor:pointer;list-style:none;padding:20px 24px;font-size:20px;font-weight:600;background:var(--cream);display:flex;align-items:center;gap:12px;}
+  summary::-webkit-details-marker{display:none;}
+  summary .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--text);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  summary .chev{margin-left:auto;color:var(--gold-deep);transition:transform .2s;}
+  details[open] summary .chev{transform:rotate(90deg);}
+  .content{padding:24px;}
+  .content h3{font-size:18px;margin:20px 0 8px;}
+  .content h3:first-child{margin-top:0;}
+  .content p{margin-bottom:12px;}
+  .content ul,.content ol{margin:0 0 12px 22px;}
+  .content li{margin-bottom:6px;}
+  table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:14px;}
+  th{background:var(--navy);color:#fff;text-align:left;padding:9px 12px;font-family:'Jost',Arial,sans-serif;font-weight:600;}
+  td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+  tr:nth-child(even) td{background:var(--muted);}
+  .table-wrap{overflow-x:auto;}
+  .callout{background:var(--cream);border-left:4px solid var(--gold);border-radius:0 12px 12px 0;padding:14px 18px;margin:14px 0;font-size:15px;}
+  .block-demo{border:1px dashed var(--gold-deep);background:rgba(248,174,66,.10);border-radius:12px;padding:12px 16px;margin:10px 0;font-size:14.5px;font-style:italic;color:var(--text);}
+  .block-demo .who{display:block;font-style:normal;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--gold-deep);margin-bottom:4px;}
+  .cb-demo{border:1px dashed var(--navy-light);background:rgba(46,163,242,.08);}
+  .cb-demo .who{color:var(--navy-light);}
+  code{background:var(--muted);border-radius:6px;padding:2px 6px;font-size:13.5px;color:var(--navy);}
+  .tag-yes,.tag-no{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 10px;color:#fff;}
+  .tag-yes{background:var(--yes);}
+  .tag-no{background:var(--no);opacity:.55;}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:16px 0;}
+  .flow .step{flex:1 1 140px;background:var(--muted);border:1px solid var(--border);border-radius:12px;padding:12px;font-size:13.5px;text-align:center;}
+  .flow .step b{display:block;font-family:'Jost',Arial,sans-serif;color:var(--navy);font-size:15px;margin-bottom:4px;}
+  .flow .arrow{align-self:center;color:var(--gold-deep);font-weight:700;}
+  .bignum{font-family:'Jost',Arial,sans-serif;font-size:40px;font-weight:700;color:var(--navy);line-height:1;}
+  .mathgrid{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0;}
+  .mathcard{flex:1 1 160px;background:var(--cream);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center;}
+  .mathcard .label{font-size:13px;font-weight:600;color:var(--text2);margin-top:6px;}
+  footer{text-align:center;padding:24px;color:var(--text2);font-size:13px;border-top:1px solid var(--border);}
+  @media(max-width:640px){
+    .hero h1{font-size:26px;} summary{font-size:17px;padding:16px;} .content{padding:16px;} main{padding:24px 12px 60px;}
+    .flow{flex-direction:column;} .flow .arrow{transform:rotate(90deg);align-self:center;}
+  }
+  @media print{
+    details{page-break-inside:avoid;border:1px solid #ccc;box-shadow:none;}
+    details:not([open]) .content{display:block;}
+    summary .chev{display:none;}
+    .hero{background:#fff;color:#000;border-bottom:3px solid var(--gold);}
+    .hero h1{color:#000;} .hero p{color:#333;}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="eyebrow">Client Guide &middot; SCSP Solar</span>
+  <h1>How Email Personalization Works</h1>
+  <p>Your funnel doesn't send one email to everyone. It assembles each email from the reader's own quiz answers, using a system of content blocks. Here's the whole machine, explained without jargon.</p>
+</header>
+<main>
+
+<!-- SECTION 1 -->
+<details open>
+  <summary><span class="num">1</span> What Are Content Blocks? <span class="chev">&#9654;</span></summary>
+  <div class="content">
+    <p>Each email in your funnel is a template with one or two labeled gaps. When it's time to send, the system fills each gap with a snippet chosen for that specific lead. Those snippets are <strong>content blocks</strong>, and there are two kinds:</p>
+    <h3>Profile blocks</h3>
+    <p>Written per Solar Path profile. A Bill Slasher and a Storm-Ready Protector receive the same email skeleton, but the paragraph in the <code>{{profile_block}}</code> gap speaks to bills for one and hurricanes for the other. There are 5 versions of every profile gap, one per profile.</p>
+    <h3>Answer callbacks</h3>
+    <p>Written per quiz answer. Two diagnostic questions were flagged as the most personally revealing, and emails can reference what the lead actually selected: "You mentioned you're in an HOA community..." The snippet paraphrases their answer and adds an insight they haven't considered. It never quotes the quiz UI back at them, and never says "your quiz answers showed."</p>
+    <div class="callout">Every template is written to read naturally even if a gap resolves empty. Personalization is a bonus layer, never a point of failure.</div>
+  </div>
+</details>
+
+<!-- SECTION 2 -->
+<details>
+  <summary><span class="num">2</span> Profile Blocks in Action <span class="chev">&#9654;</span></summary>
+  <div class="content">
+    <p>Here is one real email, WELCOME-01 (sent the moment results arrive), rendered for each profile. The surrounding email is identical; only the block changes:</p>
+    <div class="block-demo"><span class="who">Bill Slasher sees</span>"Here's the blindspot in most bill-cutting plans: the dollar amount on your bill is not the number that matters. Your annual kilowatt-hours are what size a solar system correctly..."</div>
+    <div class="block-demo"><span class="who">Energy Independent sees</span>"Here's the blindspot most independence-minded homeowners hit: a standard grid-tied system still shuts off when the grid goes down. Real independence takes ownership plus storage planned from day one..."</div>
+    <div class="block-demo"><span class="who">Storm-Ready Protector sees</span>"Here's the blindspot that surprises almost everyone: solar panels by themselves turn off during an outage. It's the battery, wired to your critical loads, that keeps the fridge and AC running..."</div>
+    <div class="block-demo"><span class="who">Green Legacy Builder sees</span>"Here's the blindspot in most clean-energy decisions: panel brand gets all the attention, but installer craftsmanship is what decides how your roof actually looks..."</div>
+    <div class="block-demo"><span class="who">Savvy Investor sees</span>"Here's the blindspot even sharp investors miss: in South Carolina, the value an owned solar system adds to your home is exempt from property tax..."</div>
+
+    <h3>The blocks evolve across the journey</h3>
+    <p>A profile's blocks aren't one message repeated. They follow an arc matched to each email's job:</p>
+    <div class="table-wrap"><table>
+      <tr><th>Email</th><th>Block's job for the profile</th></tr>
+      <tr><td>WELCOME-01</td><td>Reveal a blindspot (instant value)</td></tr>
+      <tr><td>WELCOME-02</td><td>Give one practical tip</td></tr>
+      <tr><td>COLD-04</td><td>Show that profile's cost of waiting</td></tr>
+      <tr><td>COLD-05 / WARM-02 / HOT-02</td><td>Tell a mini case study that mirrors them</td></tr>
+      <tr><td>COLD-06 / WARM-06</td><td>Paint the "after" picture in their terms</td></tr>
+      <tr><td>WARM-03</td><td>Answer that profile's biggest objection</td></tr>
+      <tr><td>REENGAGE-02</td><td>Hand them the one resource that fits their focus</td></tr>
+    </table></div>
+    <p>So a Storm-Ready Protector's journey reads like a battery-and-backup conversation from start to finish, while a Savvy Investor's reads like an asset analysis, all from the same 23 templates.</p>
+  </div>
+</details>
+
+<!-- SECTION 3 -->
+<details>
+  <summary><span class="num">3</span> Answer Callbacks in Action <span class="chev">&#9654;</span></summary>
+  <div class="content">
+    <p>Two quiz questions were selected as diagnostics because their answers are concrete and quotable:</p>
+    <h3>Callback 1: Home situation (Q3, "Which of these sound like your place?")</h3>
+    <p>The tag cloud captures facts: ownership, roof age, storm outages, AC load, resale plans, HOA. Used in 4 emails via <code>{{answer_callback_1}}</code>. Example, from HOT-01:</p>
+    <div class="block-demo cb-demo"><span class="who">If they tapped "We have an HOA"</span>"You mentioned an HOA community. We've won those approvals across the Charleston area, and filing the application is part of our process, not your homework."</div>
+    <div class="block-demo cb-demo"><span class="who">If they tapped "We lose power when storms roll through"</span>"You mentioned storm outages at your place. A consultation maps your critical loads, so you'll see exactly what a battery would keep running when the grid drops."</div>
+    <h3>Callback 2: Stated motivation (Q1, "What's really got you thinking about solar?")</h3>
+    <p>The lead's own "why," used in 3 emails via <code>{{answer_callback_2}}</code>. Example, from WARM-05 (the offer email):</p>
+    <div class="block-demo cb-demo"><span class="who">If they chose "My power bill keeps climbing"</span>"You told us the climbing bill is the driver. The consultation starts exactly there: your last 12 months of usage, and what a right-sized system would do to that number."</div>
+    <div class="block-demo cb-demo"><span class="who">If they chose "Backup power for hurricane season"</span>"You told us storm backup matters most. The consultation includes a critical-loads walk-through, so you leave knowing exactly what stays on when the grid doesn't."</div>
+    <div class="callout">Notice the pattern in every callback: paraphrase what they said, then add something they haven't considered. It reads like a person who listened, not a database that logged.</div>
+  </div>
+</details>
+
+<!-- SECTION 4 -->
+<details>
+  <summary><span class="num">4</span> Which Emails Use What <span class="chev">&#9654;</span></summary>
+  <div class="content">
+    <p>10 emails carry a profile block, 7 carry an answer callback (WELCOME-02 carries both). The rest are deliberately universal: myth-busting, social proof, and timing emails work best unmodified.</p>
+    <div class="table-wrap"><table>
+      <tr><th>Email</th><th>Sequence</th><th>Profile block</th><th>Callback 1 (Q3)</th><th>Callback 2 (Q1)</th></tr>
+      <tr><td>WELCOME-01</td><td>Welcome</td><td><span class="tag-yes">YES</span></td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td></tr>
+      <tr><td>WELCOME-02</td><td>Welcome</td><td><span class="tag-yes">YES</span></td><td><span class="tag-yes">YES</span></td><td><span class="tag-no">no</span></td></tr>
+      <tr><td>WELCOME-03</td><td>Welcome</td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td></tr>
+      <tr><td>COLD-01</td><td>Cold Nurture</td><td><span class="tag-no">no</span></td><td><span class="tag-yes">YES</span></td><td><span class="tag-no">no</span></td></tr>
+      <tr><td>COLD-02</td><td>Cold Nurture</td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td></tr>
+      <tr><td>COLD-03</td><td>Cold Nurture</td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td></tr>
+      <tr><td>COLD-04</td><td>Cold Nurture</td><td><span class="tag-yes">YES</span></td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td></tr>
+      <tr><td>COLD-05</td><td>Cold Nurture</td><td><span class="tag-yes">YES</span></td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td></tr>
+      <tr><td>COLD-06</td><td>Cold Nurture</td><td><span class="tag-yes">YES</span></td><td><span class="tag-no">no</span></td><td><span class="tag-yes">YES</span></td></tr>
+      <tr><td>COLD-07</td><td>Cold Nurture</td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td></tr>
+      <tr><td>WARM-01</td><td>Warm Activation</td><td><span class="tag-no">no</span></td><td><span class="tag-yes">YES</span></td><td><span class="tag-no">no</span></td></tr>
+      <tr><td>WARM-02</td><td>Warm Activation</td><td><span class="tag-yes">YES</span></td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td></tr>
+      <tr><td>WARM-03</td><td>Warm Activation</td><td><span class="tag-yes">YES</span></td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td></tr>
+      <tr><td>WARM-04</td><td>Warm Activation</td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td></tr>
+      <tr><td>WARM-05</td><td>Warm Activation</td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td><td><span class="tag-yes">YES</span></td></tr>
+      <tr><td>WARM-06</td><td>Warm Activation</td><td><span class="tag-yes">YES</span></td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td></tr>
+      <tr><td>HOT-01</td><td>Hot Path</td><td><span class="tag-no">no</span></td><td><span class="tag-yes">YES</span></td><td><span class="tag-no">no</span></td></tr>
+      <tr><td>HOT-02</td><td>Hot Path</td><td><span class="tag-yes">YES</span></td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td></tr>
+      <tr><td>HOT-03</td><td>Hot Path</td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td></tr>
+      <tr><td>HOT-04</td><td>Hot Path</td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td><td><span class="tag-yes">YES</span></td></tr>
+      <tr><td>REENGAGE-01</td><td>Re-Engagement</td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td></tr>
+      <tr><td>REENGAGE-02</td><td>Re-Engagement</td><td><span class="tag-yes">YES</span></td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td></tr>
+      <tr><td>REENGAGE-03</td><td>Re-Engagement</td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td><td><span class="tag-no">no</span></td></tr>
+    </table></div>
+  </div>
+</details>
+
+<!-- SECTION 5 -->
+<details>
+  <summary><span class="num">5</span> How It Works, Start to Send <span class="chev">&#9654;</span></summary>
+  <div class="content">
+    <p>No one at SCSP writes or picks emails by hand. The pipeline runs itself:</p>
+    <div class="flow">
+      <div class="step"><b>1. CSV files</b>All 23 email templates and all 93 content blocks live in two spreadsheets your team can read and edit.</div>
+      <div class="arrow">&#8594;</div>
+      <div class="step"><b>2. Database</b>One setup command loads both files into your funnel's database, alongside every lead's answers.</div>
+      <div class="arrow">&#8594;</div>
+      <div class="step"><b>3. Scheduler</b>A daily automated job checks which lead is due for which email, based on their score band and days since the quiz.</div>
+      <div class="arrow">&#8594;</div>
+      <div class="step"><b>4. Resolution</b>For each due email, the system looks up the lead's profile and stored answers, and fills each gap with the matching block.</div>
+      <div class="arrow">&#8594;</div>
+      <div class="step"><b>5. Send</b>The assembled email goes out from "Jonathan at SCSP Solar." Replies land in your real inbox.</div>
+    </div>
+    <p>Editing is equally simple: change a row in the CSV, re-run the seed command, and every future send uses the new wording. No code involved.</p>
+    <div class="callout">Safety valve: if a block is ever missing (say a new answer option is added before its snippet is written), the email still sends and still reads cleanly, because every template was written to stand on its own.</div>
+  </div>
+</details>
+
+<!-- SECTION 6 -->
+<details>
+  <summary><span class="num">6</span> The Math: Small Library, Huge Variety <span class="chev">&#9654;</span></summary>
+  <div class="content">
+    <div class="mathgrid">
+      <div class="mathcard"><div class="bignum">23</div><div class="label">Email templates</div></div>
+      <div class="mathcard"><div class="bignum">50</div><div class="label">Profile blocks (10 emails &times; 5 profiles)</div></div>
+      <div class="mathcard"><div class="bignum">28</div><div class="label">Q3 callbacks (4 emails &times; 7 answers)</div></div>
+      <div class="mathcard"><div class="bignum">15</div><div class="label">Q1 callbacks (3 emails &times; 5 answers)</div></div>
+      <div class="mathcard"><div class="bignum">93</div><div class="label">Total content blocks</div></div>
+    </div>
+    <h3>Unique journeys</h3>
+    <p>Each lead's experience is defined by four independent choices the system makes about them:</p>
+    <ul>
+      <li><strong>3</strong> temperature tracks (which sequence they travel)</li>
+      <li><strong>5</strong> Solar Path profiles (which profile blocks they read)</li>
+      <li><strong>7</strong> possible Q3 home-situation callbacks</li>
+      <li><strong>5</strong> possible Q1 motivation callbacks</li>
+    </ul>
+    <p style="font-size:18px;color:var(--navy);font-weight:600;">3 &times; 5 &times; 7 &times; 5 = <span style="color:var(--gold-deep)">525 distinct email journeys</span></p>
+    <p>And that's the conservative count: Q3 is multi-select, so leads who tapped several tags can draw different callbacks across different emails, pushing the real variety higher. Every one of those journeys was assembled from a library small enough for one person to read, review, and edit in an afternoon.</p>
+  </div>
+</details>
+
+</main>
+<footer>Prepared for SCSP Solar &middot; Solar Readiness Quiz funnel &middot; July 2026</footer>
+</body>
+</html>

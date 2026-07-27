@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ad Strategy - SCSP Solar Quiz Funnel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-primary: #F8AE42;
+  --color-primary-dark: #E89A28;
+  --color-primary-deep: #A16207;
+  --color-primary-light: #FBCB7E;
+  --color-secondary: #143957;
+  --color-secondary-light: #1F4E75;
+  --color-accent-sky: #2EA3F2;
+  --color-primary-rgb: 248, 174, 66;
+  --color-secondary-rgb: 20, 57, 87;
+  --bg-page: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-alt: #FFF9F0;
+  --bg-muted: #F4F6F8;
+  --bg-dark: #143957;
+  --border-color: #E7E2D9;
+  --text-primary: #333333;
+  --text-heading: #143957;
+  --text-secondary: #666666;
+  --text-muted: #8A8A8A;
+  --text-on-dark: #FFFFFF;
+  --text-on-primary: #333333;
+  --font-heading: 'Jost', 'Futura', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Open Sans', Arial, sans-serif;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 24px; --radius-full: 999px;
+  --space-xs: 4px; --space-sm: 8px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-xxl: 64px;
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --shadow-md:
+    0 1px 1px rgba(20, 57, 87, 0.05),
+    0 2px 2px rgba(20, 57, 87, 0.05),
+    0 4px 4px rgba(20, 57, 87, 0.04),
+    0 8px 8px rgba(248, 174, 66, 0.05),
+    0 16px 16px rgba(248, 174, 66, 0.04);
+  --shadow-lg:
+    0 1px 1px rgba(20, 57, 87, 0.05),
+    0 2px 2px rgba(20, 57, 87, 0.05),
+    0 4px 4px rgba(20, 57, 87, 0.05),
+    0 8px 8px rgba(20, 57, 87, 0.04),
+    0 16px 16px rgba(248, 174, 66, 0.05),
+    0 24px 24px rgba(248, 174, 66, 0.04);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--font-body); font-size: 17px; line-height: 1.65; color: var(--text-secondary); background: var(--bg-page); }
+h1, h2, h3, h4 { font-family: var(--font-heading); color: var(--text-heading); line-height: 1.2; }
+h1 { font-size: 40px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: var(--space-sm); }
+h2 { font-size: 30px; font-weight: 600; margin-bottom: var(--space-md); }
+h3 { font-size: 20px; font-weight: 600; margin-bottom: var(--space-sm); }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--space-lg) var(--space-md) var(--space-xxl); }
+.back-link { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-heading); font-weight: 600; font-size: 15px; color: var(--color-secondary); text-decoration: none; padding: 8px 18px; border: 2px solid var(--color-secondary); border-radius: var(--radius-full); margin-bottom: var(--space-lg); transition: all 0.2s var(--ease-bounce); }
+.back-link:hover { background: var(--color-secondary); color: var(--text-on-dark); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.page-head { background: var(--bg-alt); border: 1px solid var(--border-color); border-radius: var(--radius-xl); padding: var(--space-xl); margin-bottom: var(--space-xl); box-shadow: var(--shadow-md); }
+.page-head p { max-width: 700px; }
+.eyebrow { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; background: var(--color-primary); color: var(--text-on-primary); padding: 6px 14px; border-radius: var(--radius-full); margin-bottom: var(--space-md); }
+section { margin-bottom: var(--space-xxl); }
+.section-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-primary-deep); margin-bottom: var(--space-sm); }
+.ad-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: var(--space-lg); margin-bottom: var(--space-lg); box-shadow: var(--shadow-md); transition: transform 0.2s var(--ease-bounce), box-shadow 0.2s var(--ease-bounce); }
+.ad-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.ad-card .angle { display: inline-block; font-family: var(--font-heading); font-size: 13px; font-weight: 600; color: var(--color-secondary); background: var(--bg-muted); padding: 4px 12px; border-radius: var(--radius-full); margin-bottom: var(--space-sm); }
+.ad-preview { background: var(--bg-muted); border-radius: var(--radius-md); padding: var(--space-md) var(--space-lg); margin: var(--space-sm) 0 var(--space-md); border: 1px solid var(--border-color); }
+.ad-preview .headline { font-family: var(--font-body); font-weight: 700; color: #1a0dab; font-size: 18px; margin-bottom: 2px; }
+.ad-preview .url { color: #0d652d; font-size: 13px; margin-bottom: 4px; }
+.ad-preview .desc { font-size: 15px; color: var(--text-primary); }
+.meta-row { font-size: 14.5px; margin-bottom: 6px; }
+.meta-row strong { color: var(--text-heading); }
+.kw { display: inline-block; background: rgba(var(--color-primary-rgb), 0.14); border: 1px solid var(--color-primary-light); color: var(--color-primary-deep); font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: var(--radius-full); margin: 2px 2px 2px 0; }
+.kw-neg { display: inline-block; background: var(--bg-muted); border: 1px solid var(--border-color); color: var(--text-secondary); font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: var(--radius-full); margin: 2px 2px 2px 0; text-decoration: line-through; }
+.fb-card { border-left: 5px solid var(--color-primary); }
+.fb-primary { background: var(--bg-alt); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: var(--space-md) var(--space-lg); font-size: 15.5px; color: var(--text-primary); margin: var(--space-sm) 0 var(--space-md); white-space: pre-line; }
+.char-ok { font-size: 12px; color: var(--text-muted); margin-left: 6px; font-weight: 400; }
+.note { background: var(--bg-alt); border: 1px solid var(--color-primary-light); border-radius: var(--radius-md); padding: var(--space-md) var(--space-lg); font-size: 15px; }
+table { width: 100%; border-collapse: collapse; background: var(--bg-card); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); font-size: 15px; }
+.table-scroll { overflow-x: auto; border-radius: var(--radius-lg); }
+th { background: var(--bg-dark); color: var(--text-on-dark); font-family: var(--font-heading); font-weight: 600; text-align: left; padding: 12px 16px; font-size: 14px; letter-spacing: 0.03em; }
+td { padding: 12px 16px; border-bottom: 1px solid var(--border-color); vertical-align: top; color: var(--text-secondary); }
+tr:last-child td { border-bottom: none; }
+td strong { color: var(--text-heading); }
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  h1 { font-size: 30px; }
+  h2 { font-size: 25px; }
+  .page-head { padding: var(--space-lg); border-radius: var(--radius-lg); }
+  table { font-size: 14px; }
+  th, td { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="index.html">&#8592; Back to overview</a>
+
+  <div class="page-head">
+    <span class="eyebrow">SCSP Solar &middot; Strategy Pack</span>
+    <h1>Ad Strategy</h1>
+    <p>Ready-to-run paid campaigns that send Charleston-area homeowners into the "What's Your Solar Readiness Score?" quiz. Every ad below is built from the psychological angles and keyword research in your market research report, in SCSP's warm, no-pressure voice.</p>
+  </div>
+
+  <!-- GOOGLE ADS -->
+  <section>
+    <div class="section-label">Search</div>
+    <h2>Google Ads: 3 variations</h2>
+    <p style="margin-bottom:24px;">Search ads catch homeowners at the moment they type a question. Each variation targets a different keyword cluster and psychological angle. All point to the quiz landing page.</p>
+
+    <div class="ad-card">
+      <span class="angle">Angle 1 &middot; The Rate-Hike Escape Hatch</span>
+      <div class="ad-preview">
+        <div class="headline">Tired of Rising SC Bills?<span class="char-ok">(24 chars)</span></div>
+        <div class="url">scspsolar.com &rsaquo; quiz</div>
+        <div class="desc">Rates keep climbing. See if your roof can fight back. Free 60-second Solar Readiness Quiz.<span class="char-ok">(90 chars)</span></div>
+      </div>
+      <div class="meta-row"><strong>Target keywords:</strong></div>
+      <div style="margin-bottom:10px;">
+        <span class="kw">solar panel cost south carolina</span>
+        <span class="kw">is solar worth it in south carolina</span>
+        <span class="kw">average dominion energy bill charleston</span>
+        <span class="kw">dominion energy net metering</span>
+      </div>
+      <div class="meta-row"><strong>Why this angle first:</strong> bill pain is the largest, most searched motivation in the Charleston market and maps to the Bill Slasher, the most common profile.</div>
+    </div>
+
+    <div class="ad-card">
+      <span class="angle">Angle 2 &middot; "You Didn't Miss the Boat" (2026 incentive reframe)</span>
+      <div class="ad-preview">
+        <div class="headline">SC's Solar Credit Is Alive<span class="char-ok">(26 chars)</span></div>
+        <div class="url">scspsolar.com &rsaquo; quiz</div>
+        <div class="desc">The federal credit ended. South Carolina's 25% credit didn't. Check your Solar Readiness Score.<span class="char-ok">(95 &rarr; trim to: "The federal credit ended. SC's 25% credit didn't. Check your Solar Readiness Score." - 84 chars)</span></div>
+      </div>
+      <div class="meta-row"><strong>Target keywords:</strong></div>
+      <div style="margin-bottom:10px;">
+        <span class="kw">south carolina solar tax credit</span>
+        <span class="kw">sc solar incentives 2026</span>
+        <span class="kw">solar without federal tax credit 2026</span>
+        <span class="kw">is solar still worth it after the tax credit expired</span>
+      </div>
+      <div class="meta-row"><strong>Why it wins:</strong> most competitor pages still run outdated federal-credit claims. Being the honest, current answer earns both the click and the trust. High-volume informational keyword with low estimated difficulty.</div>
+    </div>
+
+    <div class="ad-card">
+      <span class="angle">Angle 3 &middot; Local Family vs. the Sales Mills</span>
+      <div class="ad-preview">
+        <div class="headline">Charleston's Local Solar Team<span class="char-ok">(29 chars)</span></div>
+        <div class="url">scspsolar.com &rsaquo; quiz</div>
+        <div class="desc">Family-owned, 4.51-rated, no door knockers. Take the free quiz. See if your home qualifies.<span class="char-ok">(90 chars)</span></div>
+      </div>
+      <div class="meta-row"><strong>Target keywords:</strong></div>
+      <div style="margin-bottom:10px;">
+        <span class="kw">solar companies charleston sc</span>
+        <span class="kw">solar panels charleston sc</span>
+        <span class="kw">best solar companies in sc</span>
+        <span class="kw">family owned solar company charleston</span>
+        <span class="kw">solar panels mount pleasant sc</span>
+      </div>
+      <div class="meta-row"><strong>Why it works:</strong> comparison shoppers searching company terms are the closest to buying. Differentiate on the thing nationals cannot copy: local, family-owned, neighbor-recommended.</div>
+    </div>
+
+    <div class="ad-card">
+      <h3>Negative keywords (all Google campaigns)</h3>
+      <p style="font-size:15px;margin-bottom:10px;">Keep budget away from job seekers, DIYers, and unrelated products:</p>
+      <span class="kw-neg">jobs</span>
+      <span class="kw-neg">careers</span>
+      <span class="kw-neg">salary</span>
+      <span class="kw-neg">diy</span>
+      <span class="kw-neg">kit</span>
+      <span class="kw-neg">free solar panels government</span>
+      <span class="kw-neg">solar eclipse</span>
+      <span class="kw-neg">solar lights</span>
+      <span class="kw-neg">solar pool heater</span>
+      <span class="kw-neg">rv solar</span>
+      <span class="kw-neg">camping</span>
+      <span class="kw-neg">solar watch</span>
+      <span class="kw-neg">solar generator rental</span>
+      <span class="kw-neg">how to become a solar installer</span>
+    </div>
+  </section>
+
+  <!-- FACEBOOK / INSTAGRAM -->
+  <section>
+    <div class="section-label">Social</div>
+    <h2>Facebook &amp; Instagram Ads: 3 hooks</h2>
+    <p style="margin-bottom:24px;">One hook per temperature segment. Social ads interrupt rather than answer, so each opens with a pattern break, agitates a real Lowcountry pain, and leaves a curiosity gap only the quiz can close.</p>
+
+    <div class="ad-card fb-card">
+      <span class="angle">Hook 1 &middot; HOT segment &middot; "Ready to buy, tired of door knockers"</span>
+      <div class="fb-primary">You've probably already talked to a solar company or two. Maybe one knocked on your door mid-dinner.
+
+Here's a different approach: answer 7 quick questions, get your Solar Readiness Score, and see exactly which South Carolina incentives your home still qualifies for in 2026. No salesperson. No pressure. Just your numbers.
+
+Most Charleston homeowners are surprised by at least one thing on their scorecard.</div>
+      <div class="meta-row"><strong>Headline:</strong> Get Your Solar Readiness Score</div>
+      <div class="meta-row"><strong>Visual direction:</strong> real SCSP install photo (rooftop array on a Lowcountry home, from your portfolio), score badge overlay in gold on navy. Authentic jobsite photography, never stock renders.</div>
+      <div class="meta-row"><strong>Target audience:</strong> homeowners 35-65 in Charleston metro + coastal SC who engaged with solar content, visited solar sites (retargeting), or match "recently requested quotes" lookalikes. Layer household income and homeownership.</div>
+    </div>
+
+    <div class="ad-card fb-card">
+      <span class="angle">Hook 2 &middot; WARM segment &middot; The hurricane-season protector</span>
+      <div class="fb-primary">When the next storm rolls up the coast, whose lights stay on?
+
+Every Lowcountry homeowner knows the drill: coolers, gas cans, a generator that may or may not start. But there's a quieter, fuel-free way to keep the fridge cold and the AC running, and most people have never seen the math on it.
+
+Take the 60-second Solar Readiness Quiz and find out if your home is a fit for storm-ready solar + battery backup.</div>
+      <div class="meta-row"><strong>Headline:</strong> Is Your Home Storm-Ready?</div>
+      <div class="meta-row"><strong>Visual direction:</strong> split frame: dark neighborhood during an outage vs. one warmly lit home. Or a real battery install photo with "still on" framing. Calm and reassuring, never fear-mongering.</div>
+      <div class="meta-row"><strong>Target audience:</strong> homeowners in coastal ZIP codes (Charleston, Mount Pleasant, James Island, West Ashley, Summerville), interests in hurricane preparedness, generators, home improvement. Runs strongest May-September.</div>
+    </div>
+
+    <div class="ad-card fb-card">
+      <span class="angle">Hook 3 &middot; COLD segment &middot; "You didn't miss the boat"</span>
+      <div class="fb-primary">"The solar tax credit ended, so I missed my window." We hear it every week in Charleston. And it's only half true.
+
+The federal credit did end. But South Carolina's own 25% state tax credit is alive and well, and it's one of the strongest in the country. Add $0-down programs and rising Dominion rates, and 2026 math might surprise you.
+
+Curious where your home actually stands? Your Solar Readiness Score takes about 60 seconds.</div>
+      <div class="meta-row"><strong>Headline:</strong> The Federal Credit Ended. SC's Didn't.</div>
+      <div class="meta-row"><strong>Visual direction:</strong> bold navy card with gold text stating the reframe ("Federal credit: expired. SC 25% credit: active."), SCSP logo. Simple, factual, screenshot-worthy.</div>
+      <div class="meta-row"><strong>Target audience:</strong> broad homeowner audience in SC service area, 30-65, no solar interest targeting (that's the point: reach the people who wrote solar off). Best for awareness-optimized campaigns.</div>
+    </div>
+
+    <div class="note"><strong>A note on LinkedIn:</strong> we're skipping LinkedIn for this funnel because residential solar is a home decision, not a work one. Down the road, if SCSP pushes commercial solar (REAP grants, 80-100% incentive stacks for rural businesses), LinkedIn prospecting to business owners and facility managers would be the right tool. Worth revisiting then.</div>
+  </section>
+
+  <!-- A/B TESTING -->
+  <section>
+    <div class="section-label">Optimization</div>
+    <h2>A/B testing recommendations</h2>
+    <div class="table-scroll">
+      <table>
+        <tr><th>Priority</th><th>Test</th><th>Why</th></tr>
+        <tr>
+          <td><strong>First</strong></td>
+          <td>Google Angle 1 (bill pain) vs. Angle 2 (incentive reframe)</td>
+          <td>These are the two biggest search clusters. Bill pain has more volume; the incentive reframe has less competition and stronger differentiation. Two weeks of head-to-head data tells you where to weight budget.</td>
+        </tr>
+        <tr>
+          <td><strong>Second</strong></td>
+          <td>Facebook Hook 3 (reframe) vs. Hook 2 (storm-ready)</td>
+          <td>Both target the huge cold/warm pool. The winner becomes your always-on prospecting ad; the loser stays in seasonal rotation (storm creative earns its keep May-September regardless).</td>
+        </tr>
+        <tr>
+          <td><strong>Third</strong></td>
+          <td>Quiz-framed CTA ("Get your score") vs. direct CTA ("See if you qualify")</td>
+          <td>Same ad, different button and closing line. Measures whether curiosity or qualification language pulls more of your audience into the funnel.</td>
+        </tr>
+      </table>
+    </div>
+    <div class="ad-card" style="margin-top:24px;">
+      <h3>Suggested starting budget split</h3>
+      <p style="font-size:15.5px;">Begin with roughly <strong>60% Google Search / 40% Facebook-Instagram</strong>. Search captures existing demand (highest intent per dollar), while social builds the retargeting pool. After 30 days, retarget quiz-starters who didn't finish and non-clickers who watched your video content, then shift 10-15% of budget into that retargeting layer, which is typically the cheapest conversion source in the account. Keep every ad pointed at the quiz, not the homepage: the quiz asks for a minute of curiosity instead of a sales call, and that's why it converts colder traffic.</p>
+    </div>
+  </section>
+</div>
+</body>
+</html>

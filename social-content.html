@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Content Plan - SCSP Solar Quiz Funnel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-primary: #F8AE42;
+  --color-primary-dark: #E89A28;
+  --color-primary-deep: #A16207;
+  --color-primary-light: #FBCB7E;
+  --color-secondary: #143957;
+  --color-secondary-light: #1F4E75;
+  --color-accent-sky: #2EA3F2;
+  --color-primary-rgb: 248, 174, 66;
+  --color-secondary-rgb: 20, 57, 87;
+  --bg-page: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-alt: #FFF9F0;
+  --bg-muted: #F4F6F8;
+  --bg-dark: #143957;
+  --border-color: #E7E2D9;
+  --text-primary: #333333;
+  --text-heading: #143957;
+  --text-secondary: #666666;
+  --text-muted: #8A8A8A;
+  --text-on-dark: #FFFFFF;
+  --text-on-primary: #333333;
+  --font-heading: 'Jost', 'Futura', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Open Sans', Arial, sans-serif;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 24px; --radius-full: 999px;
+  --space-xs: 4px; --space-sm: 8px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-xxl: 64px;
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --shadow-md:
+    0 1px 1px rgba(20, 57, 87, 0.05),
+    0 2px 2px rgba(20, 57, 87, 0.05),
+    0 4px 4px rgba(20, 57, 87, 0.04),
+    0 8px 8px rgba(248, 174, 66, 0.05),
+    0 16px 16px rgba(248, 174, 66, 0.04);
+  --shadow-lg:
+    0 1px 1px rgba(20, 57, 87, 0.05),
+    0 2px 2px rgba(20, 57, 87, 0.05),
+    0 4px 4px rgba(20, 57, 87, 0.05),
+    0 8px 8px rgba(20, 57, 87, 0.04),
+    0 16px 16px rgba(248, 174, 66, 0.05),
+    0 24px 24px rgba(248, 174, 66, 0.04);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--font-body); font-size: 17px; line-height: 1.65; color: var(--text-secondary); background: var(--bg-page); }
+h1, h2, h3 { font-family: var(--font-heading); color: var(--text-heading); line-height: 1.2; }
+h1 { font-size: 40px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: var(--space-sm); }
+h2 { font-size: 30px; font-weight: 600; margin-bottom: var(--space-md); }
+h3 { font-size: 20px; font-weight: 600; margin-bottom: var(--space-sm); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--space-lg) var(--space-md) var(--space-xxl); }
+.back-link { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-heading); font-weight: 600; font-size: 15px; color: var(--color-secondary); text-decoration: none; padding: 8px 18px; border: 2px solid var(--color-secondary); border-radius: var(--radius-full); margin-bottom: var(--space-lg); transition: all 0.2s var(--ease-bounce); }
+.back-link:hover { background: var(--color-secondary); color: var(--text-on-dark); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.page-head { background: var(--bg-alt); border: 1px solid var(--border-color); border-radius: var(--radius-xl); padding: var(--space-xl); margin-bottom: var(--space-xl); box-shadow: var(--shadow-md); }
+.page-head p { max-width: 720px; }
+.eyebrow { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; background: var(--color-primary); color: var(--text-on-primary); padding: 6px 14px; border-radius: var(--radius-full); margin-bottom: var(--space-md); }
+section { margin-bottom: var(--space-xxl); }
+.section-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-primary-deep); margin-bottom: var(--space-sm); }
+.pillar-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-md); }
+.pillar { background: var(--bg-card); border: 1px solid var(--border-color); border-top: 5px solid var(--color-primary); border-radius: var(--radius-lg); padding: var(--space-lg); box-shadow: var(--shadow-md); transition: transform 0.2s var(--ease-bounce), box-shadow 0.2s var(--ease-bounce); }
+.pillar:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.pillar .num { font-family: var(--font-heading); font-weight: 700; font-size: 14px; color: var(--color-primary-deep); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+.pillar p { font-size: 15.5px; }
+.kw { display: inline-block; background: rgba(var(--color-primary-rgb), 0.14); border: 1px solid var(--color-primary-light); color: var(--color-primary-deep); font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: var(--radius-full); margin: 6px 2px 0 0; }
+.platform { background: var(--bg-card); border: 1px solid var(--border-color); border-left: 5px solid var(--color-secondary); border-radius: var(--radius-lg); padding: var(--space-lg); margin-bottom: var(--space-md); box-shadow: var(--shadow-md); }
+.platform h3 { display: flex; align-items: center; gap: 8px; }
+.platform .meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 24px; margin-top: var(--space-sm); font-size: 15px; }
+.platform .meta div strong { color: var(--text-heading); display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; }
+.week-block { margin-bottom: var(--space-xl); }
+.week-tag { display: inline-block; font-family: var(--font-heading); font-weight: 700; font-size: 15px; background: var(--bg-dark); color: var(--color-primary); padding: 6px 18px; border-radius: var(--radius-full); margin-bottom: var(--space-md); }
+.table-scroll { overflow-x: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+table { width: 100%; border-collapse: collapse; background: var(--bg-card); font-size: 14.5px; min-width: 720px; }
+th { background: var(--bg-dark); color: var(--text-on-dark); font-family: var(--font-heading); font-weight: 600; text-align: left; padding: 12px 14px; font-size: 13.5px; letter-spacing: 0.03em; white-space: nowrap; }
+td { padding: 12px 14px; border-bottom: 1px solid var(--border-color); vertical-align: top; color: var(--text-secondary); }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: var(--bg-alt); }
+td strong { color: var(--text-heading); }
+td em { color: var(--text-primary); font-style: italic; }
+.note { background: var(--bg-alt); border: 1px solid var(--color-primary-light); border-radius: var(--radius-md); padding: var(--space-md) var(--space-lg); font-size: 15px; margin-top: var(--space-lg); }
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  h1 { font-size: 30px; }
+  h2 { font-size: 25px; }
+  .page-head { padding: var(--space-lg); border-radius: var(--radius-lg); }
+  .pillar-grid { grid-template-columns: 1fr; }
+  .platform .meta { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="index.html">&#8592; Back to overview</a>
+
+  <div class="page-head">
+    <span class="eyebrow">SCSP Solar &middot; Strategy Pack</span>
+    <h1>Social Content Plan</h1>
+    <p>A 30-day organic playbook that builds trust with Lowcountry homeowners and keeps a steady stream of them flowing into the "What's Your Solar Readiness Score?" quiz. Every topic comes straight from what your customers are actually searching for.</p>
+  </div>
+
+  <!-- CONTENT PILLARS -->
+  <section>
+    <div class="section-label">Foundation</div>
+    <h2>Content pillars</h2>
+    <p style="margin-bottom:24px;">Four themes, each mapped to a keyword cluster from your market research. Rotate through them so the feed always feels varied but on-message.</p>
+    <div class="pillar-grid">
+      <div class="pillar">
+        <div class="num">Pillar 1</div>
+        <h3>SC Incentives, Explained Honestly</h3>
+        <p>Own the "what's actually available in 2026" conversation: the SC 25% state credit (TC-38), the property-tax exemption, $0-down structures, and net metering's kWh bank. Most competitors are still running outdated federal-credit claims, so honesty here is a differentiator, not just compliance.</p>
+        <span class="kw">south carolina solar tax credit</span>
+        <span class="kw">sc solar incentives 2026</span>
+        <span class="kw">dominion energy net metering</span>
+      </div>
+      <div class="pillar">
+        <div class="num">Pillar 2</div>
+        <h3>Storm Resilience &amp; Battery Backup</h3>
+        <p>No Charleston competitor owns "hurricane-ready solar." Content about outages, critical-loads panels, generator comparisons, and how panels handle coastal wind and salt air speaks to the region's most visceral pain point.</p>
+        <span class="kw">solar battery backup south carolina</span>
+        <span class="kw">do solar panels survive hurricanes</span>
+        <span class="kw">best solar battery for power outages sc</span>
+      </div>
+      <div class="pillar">
+        <div class="num">Pillar 3</div>
+        <h3>Bill Savings Stories</h3>
+        <p>Real numbers beat promises. Before/after bill comparisons, the July AC test, what the kWh bank looks like on an actual statement, and "is solar worth it in SC" myth-busting, always framed as your customer's win, not your pitch.</p>
+        <span class="kw">is solar worth it in south carolina</span>
+        <span class="kw">solar panel cost south carolina</span>
+        <span class="kw">$0 down solar south carolina</span>
+      </div>
+      <div class="pillar">
+        <div class="num">Pillar 4</div>
+        <h3>Local Installs &amp; Craftsmanship</h3>
+        <p>The family-owned proof pillar: install-day photos, one-day install timelapses, clean wiring close-ups (a town inspector once raved about yours), HOA approval wins, and neighborhood shoutouts across Mount Pleasant, James Island, West Ashley, and Summerville.</p>
+        <span class="kw">solar companies charleston sc</span>
+        <span class="kw">family owned solar company charleston</span>
+        <span class="kw">solar panels and hoa rules sc</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORM STRATEGY -->
+  <section>
+    <div class="section-label">Channels</div>
+    <h2>Platform strategy</h2>
+    <div class="platform">
+      <h3>Facebook</h3>
+      <p style="font-size:15.5px;">Your workhorse. Charleston homeowners 40+ live here, and neighborhood groups amplify local proof like nothing else.</p>
+      <div class="meta">
+        <div><strong>Best segment</strong>Warm and cold homeowners 40-65; Bill Slashers and Storm-Ready Protectors</div>
+        <div><strong>Frequency</strong>3-4 posts per week</div>
+        <div><strong>Content types</strong>Install photo albums, customer stories, incentive explainers, quiz link posts, community engagement</div>
+        <div><strong>Timing</strong>Weekday evenings 6-8 PM and Saturday mornings; storm-prep content ahead of forecasted weather</div>
+      </div>
+    </div>
+    <div class="platform">
+      <h3>Instagram</h3>
+      <p style="font-size:15.5px;">The visual proof channel. Sleek all-black panels on pretty Lowcountry homes are made for this feed, and Reels carry discovery.</p>
+      <div class="meta">
+        <div><strong>Best segment</strong>Green Legacy Builders and Savvy Investors 30-50; aesthetics-conscious HOA neighborhoods</div>
+        <div><strong>Frequency</strong>3 posts + 2-3 Reels per week; Stories most weekdays</div>
+        <div><strong>Content types</strong>Before/after installs, drone shots, install-day Reels, team intros, quiz link in bio and Stories</div>
+        <div><strong>Timing</strong>Lunch (11 AM-1 PM) and evenings; post Reels when filmed content is fresh</div>
+      </div>
+    </div>
+    <div class="platform">
+      <h3>TikTok</h3>
+      <p style="font-size:15.5px;">Reach the skeptics and the curious. Myth-busting and "day in the life of a solar crew" content performs; polish matters less than personality.</p>
+      <div class="meta">
+        <div><strong>Best segment</strong>Cold, problem-aware 28-45; future Energy Independents</div>
+        <div><strong>Frequency</strong>2-3 videos per week</div>
+        <div><strong>Content types</strong>Myth-busting ("solar died with the tax credit" reframe), install timelapses, bill-reveal reactions, Q&amp;A replies</div>
+        <div><strong>Timing</strong>Evenings 7-10 PM; consistency beats perfect timing here</div>
+      </div>
+    </div>
+    <div class="platform">
+      <h3>YouTube Shorts</h3>
+      <p style="font-size:15.5px;">Repurpose, don't recreate. Shorts index in Google search, so incentive and how-it-works clips keep working for months.</p>
+      <div class="meta">
+        <div><strong>Best segment</strong>Research-heavy Savvy Investors and Warm leads comparing installers</div>
+        <div><strong>Frequency</strong>2 Shorts per week (repurposed from TikTok/Reels)</div>
+        <div><strong>Content types</strong>60-second explainers (TC-38, kWh bank, HOA process), install walkthroughs, warranty breakdowns</div>
+        <div><strong>Timing</strong>Any; search discovery matters more than post time. Use keyword-rich titles</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 30-DAY CALENDAR -->
+  <section>
+    <div class="section-label">Execution</div>
+    <h2>30-day content calendar</h2>
+    <p style="margin-bottom:24px;">Four weekly themes that walk your audience from "who is SCSP?" to "I took the quiz and shared it." Every post can end with the same quiet call to action: the quiz link.</p>
+
+    <div class="week-block">
+      <span class="week-tag">Week 1 &middot; Awareness</span>
+      <div class="table-scroll">
+        <table>
+          <tr><th>Platform</th><th>Content type</th><th>Topic (from keyword research)</th><th>Hook / opening line</th></tr>
+          <tr><td><strong>Facebook</strong></td><td>Photo post + quiz link</td><td>Launch: "What's Your Solar Readiness Score?"</td><td><em>"We built something for every Charleston homeowner who's ever wondered 'would solar even work on MY house?' It takes 60 seconds."</em></td></tr>
+          <tr><td><strong>Instagram Reel</strong></td><td>Myth-buster</td><td>Is solar still worth it after the tax credit expired</td><td><em>"The federal solar credit ended. Here's what nobody's telling you about South Carolina's."</em></td></tr>
+          <tr><td><strong>TikTok</strong></td><td>Talking-head explainer</td><td>Average Dominion Energy bill in Charleston</td><td><em>"Your power bill went up again and it's not your AC's fault. Let me show you what's actually happening."</em></td></tr>
+          <tr><td><strong>Facebook</strong></td><td>Install album</td><td>Solar panels Mount Pleasant SC</td><td><em>"One day. That's how long this Mount Pleasant install took, start to finish. Swipe through."</em></td></tr>
+          <tr><td><strong>YouTube Short</strong></td><td>60-sec explainer</td><td>SC solar incentives 2026</td><td><em>"Every solar incentive that actually exists in South Carolina in 2026, in under a minute."</em></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="week-block">
+      <span class="week-tag">Week 2 &middot; Credibility</span>
+      <div class="table-scroll">
+        <table>
+          <tr><th>Platform</th><th>Content type</th><th>Topic (from keyword research)</th><th>Hook / opening line</th></tr>
+          <tr><td><strong>Facebook</strong></td><td>Customer story</td><td>Family owned solar company Charleston</td><td><em>"A town inspector stopped mid-inspection to compliment the wiring on this install. That's the standard around here."</em></td></tr>
+          <tr><td><strong>Instagram</strong></td><td>Close-up carousel</td><td>Solar panel roof warranty / leak protection</td><td><em>"The question everyone asks quietly: 'will it wreck my roof?' Here's exactly how we make sure it never does."</em></td></tr>
+          <tr><td><strong>TikTok</strong></td><td>Crew day-in-the-life</td><td>One day solar installation, how it works</td><td><em>"POV: you're on a Charleston roof at 7 AM and this system will be making power by dinner."</em></td></tr>
+          <tr><td><strong>Instagram Reel</strong></td><td>HOA win story</td><td>Can my HOA stop me from getting solar in SC</td><td><em>"'Our HOA will never approve it.' They said that in this neighborhood too. Here's how it went."</em></td></tr>
+          <tr><td><strong>YouTube Short</strong></td><td>Warranty breakdown</td><td>How long do solar panels last in coastal climate</td><td><em>"Salt air, storms, and 35 years of sun. Here's why coastal systems still outlive their warranties."</em></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="week-block">
+      <span class="week-tag">Week 3 &middot; Conversion</span>
+      <div class="table-scroll">
+        <table>
+          <tr><th>Platform</th><th>Content type</th><th>Topic (from keyword research)</th><th>Hook / opening line</th></tr>
+          <tr><td><strong>Facebook</strong></td><td>Bill breakdown graphic</td><td>Solar kWh bank / net metering explained</td><td><em>"Your utility will literally run a savings account of sunshine for you. It's called a kWh bank, and here's how it works."</em></td></tr>
+          <tr><td><strong>Instagram</strong></td><td>Quiz results tease</td><td>Is solar worth it in South Carolina</td><td><em>"Bill Slasher. Storm-Ready Protector. Savvy Investor. Which one is your house? The quiz knows."</em></td></tr>
+          <tr><td><strong>TikTok</strong></td><td>Reaction video</td><td>$0 down solar South Carolina</td><td><em>"'What did you pay upfront?' 'Nothing.' Let me explain how $0-down solar actually works, no fine-print games."</em></td></tr>
+          <tr><td><strong>Facebook</strong></td><td>Storm-prep checklist + quiz link</td><td>Solar for hurricanes / backup power</td><td><em>"Hurricane season checklist: water, batteries, gas... or a roof that recharges your backup power every single day."</em></td></tr>
+          <tr><td><strong>YouTube Short</strong></td><td>Explainer</td><td>South Carolina solar tax credit (TC-38)</td><td><em>"How to claim South Carolina's 25% solar credit, the form is called TC-38 and here's what it does."</em></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="week-block">
+      <span class="week-tag">Week 4 &middot; Community</span>
+      <div class="table-scroll">
+        <table>
+          <tr><th>Platform</th><th>Content type</th><th>Topic (from keyword research)</th><th>Hook / opening line</th></tr>
+          <tr><td><strong>Facebook</strong></td><td>Referral program post</td><td>Solar referral program Charleston</td><td><em>"Know a neighbor fighting their power bill? Send them our way, and yes, there's a thank-you in it for you."</em></td></tr>
+          <tr><td><strong>Instagram</strong></td><td>Neighborhood spotlight</td><td>Solar panels James Island / West Ashley / Summerville</td><td><em>"James Island, you've been busy. Three more roofs making their own power this month."</em></td></tr>
+          <tr><td><strong>TikTok</strong></td><td>Q&amp;A reply video</td><td>What happens to solar panels when I sell my house</td><td><em>"Great question from the comments: 'what if I sell my house?' Short answer: the buyer gets a better house."</em></td></tr>
+          <tr><td><strong>Facebook</strong></td><td>Family/team story</td><td>Family owned solar company Charleston</td><td><em>"No call centers. No door knockers. Just a Lowcountry family that's been doing this since 2017. Meet the team."</em></td></tr>
+          <tr><td><strong>Instagram Reel</strong></td><td>Month recap + quiz CTA</td><td>Do solar panels increase home value</td><td><em>"This month in Lowcountry rooftops... and one stat to leave you with: solar homes sell for about $15K more."</em></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="note"><strong>Keep it sustainable:</strong> film install days once a week and you'll have enough raw footage for every platform. One good install generates a Facebook album, an Instagram Reel, a TikTok timelapse, and a YouTube Short. Shoot once, post four times.</div>
+  </section>
+</div>
+</body>
+</html>

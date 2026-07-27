@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research Report - SCSP Solar Quiz Funnel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Brand */
+  --color-primary: #F8AE42;
+  --color-primary-dark: #E89A28;
+  --color-primary-deep: #A16207;
+  --color-primary-light: #FBCB7E;
+  --color-secondary: #143957;
+  --color-secondary-light: #1F4E75;
+  --color-accent-sky: #2EA3F2;
+
+  /* RGB channels */
+  --color-primary-rgb: 248, 174, 66;
+  --color-primary-deep-rgb: 161, 98, 7;
+  --color-secondary-rgb: 20, 57, 87;
+  --color-accent-sky-rgb: 46, 163, 242;
+  --color-success-rgb: 30, 142, 62;
+  --color-warning-rgb: 180, 83, 9;
+  --color-error-rgb: 198, 40, 40;
+
+  /* Surfaces */
+  --bg-page: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-alt: #FFF9F0;
+  --bg-muted: #F4F6F8;
+  --bg-dark: #143957;
+  --border-color: #E7E2D9;
+
+  /* Text */
+  --text-primary: #333333;
+  --text-heading: #143957;
+  --text-secondary: #666666;
+  --text-muted: #8A8A8A;
+  --text-on-dark: #FFFFFF;
+  --text-on-primary: #333333;
+
+  /* Feedback */
+  --color-success: #1E8E3E;
+  --color-warning: #B45309;
+  --color-error: #C62828;
+
+  /* Temperature (internal) */
+  --temp-hot: #1E8E3E;
+  --temp-warm: #F59E0B;
+  --temp-cold: #3B82F6;
+
+  /* Typography */
+  --font-heading: 'Jost', 'Futura', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Open Sans', Arial, sans-serif;
+
+  /* Spacing */
+  --space-xs: 4px; --space-sm: 8px; --space-md: 16px;
+  --space-lg: 24px; --space-xl: 40px; --space-xxl: 64px;
+
+  /* Radii — Soft mode */
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px;
+  --radius-xl: 24px; --radius-full: 999px;
+
+  /* Soft-mode easing */
+  --ease-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+
+  /* Layered shadow scale (Soft mode, warm-tinted) */
+  --shadow-sm:
+    0 1px 1px rgba(20, 57, 87, 0.04),
+    0 2px 2px rgba(20, 57, 87, 0.04),
+    0 4px 4px rgba(248, 174, 66, 0.05);
+  --shadow-md:
+    0 1px 1px rgba(20, 57, 87, 0.05),
+    0 2px 2px rgba(20, 57, 87, 0.05),
+    0 4px 4px rgba(20, 57, 87, 0.04),
+    0 8px 8px rgba(248, 174, 66, 0.05),
+    0 16px 16px rgba(248, 174, 66, 0.04);
+  --shadow-lg:
+    0 1px 1px rgba(20, 57, 87, 0.05),
+    0 2px 2px rgba(20, 57, 87, 0.05),
+    0 4px 4px rgba(20, 57, 87, 0.05),
+    0 8px 8px rgba(20, 57, 87, 0.04),
+    0 16px 16px rgba(248, 174, 66, 0.05),
+    0 24px 24px rgba(248, 174, 66, 0.04);
+  --shadow-xl:
+    0 1px 2px rgba(20, 57, 87, 0.05),
+    0 2px 4px rgba(20, 57, 87, 0.05),
+    0 4px 8px rgba(20, 57, 87, 0.05),
+    0 8px 16px rgba(20, 57, 87, 0.04),
+    0 16px 24px rgba(248, 174, 66, 0.05),
+    0 24px 32px rgba(248, 174, 66, 0.04),
+    0 32px 48px rgba(248, 174, 66, 0.03);
+  --shadow-xxl:
+    0 2px 4px rgba(20, 57, 87, 0.06),
+    0 4px 8px rgba(20, 57, 87, 0.06),
+    0 8px 16px rgba(20, 57, 87, 0.05),
+    0 16px 32px rgba(20, 57, 87, 0.04),
+    0 24px 48px rgba(248, 174, 66, 0.06),
+    0 32px 64px rgba(248, 174, 66, 0.05),
+    0 48px 96px rgba(248, 174, 66, 0.04);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  background:
+    radial-gradient(at 15% 8%, rgba(var(--color-primary-rgb), 0.10) 0px, transparent 45%),
+    radial-gradient(at 88% 20%, rgba(var(--color-accent-sky-rgb), 0.07) 0px, transparent 45%),
+    radial-gradient(at 75% 85%, rgba(var(--color-primary-rgb), 0.08) 0px, transparent 45%),
+    radial-gradient(at 8% 70%, rgba(var(--color-secondary-rgb), 0.05) 0px, transparent 45%),
+    var(--bg-page);
+  background-attachment: fixed;
+}
+
+/* Floating blurred blob accents (Soft mode) */
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(70px);
+  z-index: 0;
+  animation: blobFloat 14s ease-in-out infinite alternate;
+}
+.blob-1 { width: 420px; height: 420px; top: -140px; right: -120px; background: radial-gradient(circle, rgba(var(--color-primary-rgb), 0.16) 0%, transparent 70%); }
+.blob-2 { width: 360px; height: 360px; bottom: -140px; left: -120px; background: radial-gradient(circle, rgba(var(--color-accent-sky-rgb), 0.11) 0%, transparent 70%); animation-delay: -5s; }
+.blob-3 { width: 300px; height: 300px; top: 45%; right: -160px; background: radial-gradient(circle, rgba(var(--color-primary-rgb), 0.09) 0%, transparent 70%); animation-delay: -9s; }
+@keyframes blobFloat {
+  from { transform: translateY(0) scale(1); }
+  to   { transform: translateY(30px) scale(1.06); }
+}
+
+.wrap { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: var(--space-xl) var(--space-lg) var(--space-xxl); }
+
+h1, h2, h3 { font-family: var(--font-heading); color: var(--text-heading); }
+h1 { font-size: 44px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+h2 { font-size: 32px; font-weight: 600; line-height: 1.2; margin-bottom: var(--space-md); }
+h3 { font-size: 22px; font-weight: 600; line-height: 1.3; margin-bottom: var(--space-sm); }
+p + p { margin-top: var(--space-md); }
+strong { color: var(--text-primary); }
+
+/* Entrance animation — staggered, capped at 0.8s */
+.fade-item { opacity: 0; animation: fadeInUp 0.6s var(--ease-bounce) forwards; }
+.fade-item:nth-child(1) { animation-delay: 0s; }
+.fade-item:nth-child(2) { animation-delay: 0.1s; }
+.fade-item:nth-child(3) { animation-delay: 0.2s; }
+.fade-item:nth-child(4) { animation-delay: 0.3s; }
+section.fade-section { opacity: 0; animation: fadeInUp 0.7s var(--ease-bounce) forwards; }
+section.fade-section:nth-of-type(1) { animation-delay: 0.05s; }
+section.fade-section:nth-of-type(2) { animation-delay: 0.12s; }
+section.fade-section:nth-of-type(3) { animation-delay: 0.19s; }
+section.fade-section:nth-of-type(4) { animation-delay: 0.26s; }
+section.fade-section:nth-of-type(5) { animation-delay: 0.33s; }
+section.fade-section:nth-of-type(6) { animation-delay: 0.4s; }
+section.fade-section:nth-of-type(7) { animation-delay: 0.5s; }
+section.fade-section:nth-of-type(8) { animation-delay: 0.6s; }
+section.fade-section:nth-of-type(9) { animation-delay: 0.7s; }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Header ===== */
+.report-header {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-secondary-light) 100%);
+  color: var(--text-on-dark);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xxl) var(--space-xl);
+  margin-bottom: var(--space-xl);
+  box-shadow: var(--shadow-xxl);
+}
+.report-header .deco-orb {
+  position: absolute; width: 400px; height: 400px; border-radius: 50%;
+  pointer-events: none; filter: blur(60px);
+  background: radial-gradient(circle, rgba(var(--color-primary-rgb), 0.28) 0%, transparent 70%);
+  top: -140px; right: -100px;
+}
+.report-header .eyebrow {
+  display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; background: var(--color-primary); color: var(--text-on-primary);
+  padding: 6px 14px; border-radius: var(--radius-full); margin-bottom: var(--space-md);
+}
+.report-header h1 { color: var(--text-on-dark); margin-bottom: var(--space-sm); }
+.report-header .biz { color: var(--color-primary); }
+.report-header p.sub { color: rgba(255,255,255,0.88); font-size: 18px; max-width: 680px; }
+.date-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: var(--space-lg);
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.22);
+  color: var(--text-on-dark);
+  font-family: var(--font-heading); font-weight: 600; font-size: 15px;
+  padding: 8px 20px; border-radius: var(--radius-full);
+}
+
+.section-label {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--color-primary-deep); margin-bottom: var(--space-sm);
+}
+section { margin-bottom: var(--space-xxl); }
+
+/* ===== Cards ===== */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-md);
+  transition: transform 0.2s var(--ease-bounce), box-shadow 0.2s var(--ease-bounce);
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+
+/* Business overview info-box */
+.info-box {
+  background: var(--bg-alt);
+  border: 1px solid var(--color-primary-light);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-md);
+}
+.info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-md) var(--space-lg); margin-top: var(--space-md); }
+.info-item { padding: var(--space-md); background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.info-item .k { font-family: var(--font-heading); font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-primary-deep); margin-bottom: 2px; }
+.info-item .v { font-size: 15.5px; color: var(--text-primary); }
+.compliance {
+  margin-top: var(--space-lg);
+  background: rgba(var(--color-warning-rgb), 0.07);
+  border: 1px solid rgba(var(--color-warning-rgb), 0.35);
+  border-left: 5px solid var(--color-warning);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  font-size: 15.5px;
+}
+.compliance strong { color: var(--color-warning); }
+
+/* Brand voice */
+.voice-tags { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin: var(--space-md) 0 var(--space-lg); }
+.voice-tag {
+  display: inline-block;
+  background: rgba(var(--color-primary-rgb), 0.14);
+  color: var(--color-primary-deep);
+  border: 1px solid var(--color-primary-light);
+  font-family: var(--font-heading); font-weight: 600; font-size: 15px;
+  padding: 8px 18px; border-radius: var(--radius-full);
+  transition: transform 0.2s var(--ease-bounce), box-shadow 0.2s var(--ease-bounce);
+}
+.voice-tag:hover { transform: translateY(-2px) scale(1.03); box-shadow: var(--shadow-sm); }
+.avoid-list { list-style: none; }
+.avoid-list li { display: flex; gap: var(--space-sm); align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--border-color); font-size: 16px; }
+.avoid-list li:last-child { border-bottom: none; }
+.avoid-list .x { color: var(--color-error); font-weight: 700; flex-shrink: 0; }
+
+/* Temperature cards */
+.temp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
+.temp-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-md);
+  transition: transform 0.2s var(--ease-bounce), box-shadow 0.2s var(--ease-bounce);
+}
+.temp-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.temp-card.hot  { border-left: 6px solid var(--temp-hot); }
+.temp-card.warm { border-left: 6px solid var(--temp-warm); }
+.temp-card.cold { border-left: 6px solid var(--temp-cold); }
+.temp-card .temp-name { font-family: var(--font-heading); font-weight: 700; font-size: 20px; color: var(--text-heading); }
+.temp-card .temp-share {
+  display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  padding: 4px 12px; border-radius: var(--radius-full); margin: var(--space-sm) 0 var(--space-md);
+}
+.temp-card.hot  .temp-share { background: rgba(var(--color-success-rgb), 0.12); color: var(--temp-hot); }
+.temp-card.warm .temp-share { background: rgba(245, 158, 11, 0.14); color: #92600A; }
+.temp-card.cold .temp-share { background: rgba(59, 130, 246, 0.12); color: #1D4ED8; }
+.temp-card h4 { font-family: var(--font-heading); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-primary-deep); margin: var(--space-md) 0 4px; }
+.temp-card p, .temp-card li { font-size: 15px; }
+.temp-card ul { padding-left: 18px; }
+.temp-note { margin-top: var(--space-md); font-size: 14px; color: var(--text-muted); }
+
+/* Profile cards */
+.profile-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-md); }
+.profile-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-top: 6px solid var(--color-primary);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-md);
+  transition: transform 0.2s var(--ease-bounce), box-shadow 0.2s var(--ease-bounce);
+}
+.profile-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.profile-card .p-icon { font-size: 30px; line-height: 1; margin-bottom: var(--space-sm); }
+.profile-card h3 { margin-bottom: 2px; }
+.profile-card .slug { display: inline-block; font-family: 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 12.5px; color: var(--color-primary-deep); background: rgba(var(--color-primary-rgb), 0.10); padding: 2px 10px; border-radius: var(--radius-full); margin-bottom: var(--space-md); }
+.profile-card h4 { font-family: var(--font-heading); font-size: 13.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-primary-deep); margin: var(--space-md) 0 2px; }
+.profile-card p { font-size: 15px; }
+
+/* Psychological angles */
+.angle {
+  display: flex; gap: var(--space-md); align-items: flex-start;
+  background: var(--bg-card); border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg); padding: var(--space-lg);
+  margin-bottom: var(--space-md); box-shadow: var(--shadow-md);
+  transition: transform 0.2s var(--ease-bounce), box-shadow 0.2s var(--ease-bounce);
+}
+.angle:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.angle-num {
+  flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--color-primary); color: var(--text-on-primary);
+  font-family: var(--font-heading); font-weight: 700; font-size: 20px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 12px rgba(var(--color-primary-rgb), 0.35);
+}
+.angle h3 { font-size: 19px; margin-bottom: 2px; }
+.angle p { font-size: 15.5px; }
+.angle .hook { display: block; margin-top: 6px; font-style: italic; color: var(--text-heading); font-weight: 600; }
+
+/* Tables */
+.table-scroll { overflow-x: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); border: 1px solid var(--border-color); background: var(--bg-card); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 560px; }
+thead th {
+  background: var(--bg-dark); color: var(--text-on-dark);
+  font-family: var(--font-heading); font-weight: 600; font-size: 14px;
+  text-align: left; padding: 12px 16px; letter-spacing: 0.03em; white-space: nowrap;
+}
+tbody td { padding: 11px 16px; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+tbody tr:nth-child(even) { background: var(--bg-alt); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr { transition: background 0.2s var(--ease-out); }
+tbody tr:hover { background: rgba(var(--color-primary-rgb), 0.08); }
+.estimate-note {
+  background: rgba(var(--color-accent-sky-rgb), 0.08);
+  border: 1px solid rgba(var(--color-accent-sky-rgb), 0.30);
+  border-left: 5px solid var(--color-accent-sky);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  font-size: 15px; margin-bottom: var(--space-md);
+}
+.table-title { font-family: var(--font-heading); font-weight: 600; font-size: 18px; color: var(--text-heading); margin: var(--space-lg) 0 var(--space-sm); }
+
+/* Long-tail chips */
+.longtail { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-sm); }
+.longtail span {
+  background: var(--bg-muted); border: 1px solid var(--border-color);
+  color: var(--text-secondary); font-size: 13.5px;
+  padding: 5px 14px; border-radius: var(--radius-full);
+}
+
+/* Visual identity swatches */
+.swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--space-md); margin-top: var(--space-md); }
+.swatch {
+  border-radius: var(--radius-lg); overflow: hidden;
+  border: 1px solid var(--border-color); box-shadow: var(--shadow-md);
+  background: var(--bg-card);
+  transition: transform 0.2s var(--ease-bounce), box-shadow 0.2s var(--ease-bounce);
+}
+.swatch:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.swatch .chip { height: 84px; }
+.swatch .meta { padding: var(--space-sm) var(--space-md) var(--space-md); }
+.swatch .meta .name { font-family: var(--font-heading); font-weight: 600; font-size: 15px; color: var(--text-heading); }
+.swatch .meta .hex { font-family: 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 13px; color: var(--text-muted); }
+.swatch .meta .use { font-size: 12.5px; color: var(--text-secondary); margin-top: 2px; }
+.font-demo { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-md); margin-top: var(--space-lg); }
+.font-card { background: var(--bg-alt); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: var(--space-lg); box-shadow: var(--shadow-sm); }
+.font-card .sample-h { font-family: var(--font-heading); font-size: 30px; font-weight: 700; color: var(--text-heading); }
+.font-card .sample-b { font-family: var(--font-body); font-size: 17px; color: var(--text-secondary); }
+.font-card .label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-primary-deep); margin-bottom: var(--space-sm); }
+
+/* Market opportunity stats */
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); margin-bottom: var(--space-lg); }
+.stat-card { background: var(--bg-dark); color: var(--text-on-dark); border-radius: var(--radius-lg); padding: var(--space-lg); text-align: center; box-shadow: var(--shadow-md); }
+.stat-card .num { font-family: var(--font-heading); font-size: 34px; font-weight: 700; color: var(--color-primary); line-height: 1.15; }
+.stat-card .label { font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.85); margin-top: 4px; }
+
+footer { text-align: center; font-size: 14px; color: var(--text-muted); padding-top: var(--space-xl); border-top: 1px solid var(--border-color); }
+
+/* ===== Responsive ===== */
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  h1 { font-size: 32px; }
+  h2 { font-size: 26px; }
+  h3 { font-size: 20px; }
+  .wrap { padding: var(--space-lg) var(--space-md) var(--space-xl); }
+  .report-header { padding: var(--space-xl) var(--space-lg); border-radius: var(--radius-lg); }
+  .info-grid, .profile-grid, .font-demo { grid-template-columns: 1fr; }
+  .temp-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .blob { display: none; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .temp-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .fade-item, section.fade-section { opacity: 1; }
+}
+
+/* Print */
+@media print {
+  body { background: #FFFFFF; font-size: 12pt; }
+  .blob, .deco-orb { display: none !important; }
+  .fade-item, section.fade-section { opacity: 1 !important; animation: none !important; }
+  .card, .temp-card, .profile-card, .angle, .swatch, .info-box, .table-scroll { box-shadow: none; break-inside: avoid; }
+  section { break-inside: avoid-page; margin-bottom: 28pt; }
+  .report-header { box-shadow: none; }
+  table { min-width: 0; }
+  .table-scroll { overflow: visible; }
+  tbody tr:hover { background: inherit; }
+}
+</style>
+</head>
+<body>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<div class="wrap">
+
+  <!-- ===== HEADER ===== -->
+  <header class="report-header">
+    <div class="deco-orb"></div>
+    <span class="eyebrow">Market Research</span>
+    <h1><span class="biz">SCSP Solar</span><br>Quiz Funnel Research Report</h1>
+    <p class="sub">The market intelligence behind "What's Your Solar Readiness Score?" &mdash; who your leads are, what moves them, and where the Charleston solar market leaves the door open.</p>
+    <span class="date-badge">&#9788; Prepared July 2026 &middot; Charleston, SC</span>
+  </header>
+
+  <!-- ===== 1. BUSINESS OVERVIEW ===== -->
+  <section class="fade-section">
+    <div class="section-label">Section 1</div>
+    <h2>Business Overview</h2>
+    <div class="info-box">
+      <p><strong>SCSP Solar (South Carolina Solar Project)</strong> is a family-owned, full-service residential and commercial solar provider in Charleston &mdash; design, permitting, installation, and maintenance under one roof. Their promise: "Educate, advise, activate and maintain." Their proof: 4.51/5 on SolarReviews, one-day installs, and craftsmanship a town inspector raved about.</p>
+      <div class="info-grid">
+        <div class="info-item"><div class="k">Model</div><div class="v">Full-service solar: design, permitting, install, maintenance</div></div>
+        <div class="info-item"><div class="k">Ownership</div><div class="v">Family-owned and operated; 30+ years combined clean-energy expertise</div></div>
+        <div class="info-item"><div class="k">Location</div><div class="v">460 King Street #200, Charleston, SC 29403</div></div>
+        <div class="info-item"><div class="k">Contact</div><div class="v">843.235.1035 &middot; support@scspsolar.com</div></div>
+        <div class="info-item"><div class="k">Service Area</div><div class="v">Charleston metro + SC Lowcountry and coastal SC (primarily Dominion Energy territory; some Berkeley Electric / Santee Cooper)</div></div>
+        <div class="info-item"><div class="k">Equipment Partners</div><div class="v">Enphase, REC, Solaria, Solar Insure; HomeAdvisor Elite Service badge</div></div>
+        <div class="info-item"><div class="k">Reputation</div><div class="v">4.51/5 SolarReviews; seamless process, proactive communication, HOA approvals handled, one-day installs</div></div>
+        <div class="info-item"><div class="k">Financing Hook</div><div class="v">"$0 down &mdash; you don't pay a penny out of pocket"</div></div>
+        <div class="info-item"><div class="k">Warranties</div><div class="v">25-yr equipment + production guarantee + workmanship + roof-leak warranty</div></div>
+        <div class="info-item"><div class="k">Target Market</div><div class="v">Lowcountry homeowners with rising Dominion bills; secondary: small commercial property owners</div></div>
+      </div>
+      <div class="compliance">
+        <strong>Compliance note:</strong> The federal Section 25D residential credit expired December 31, 2025 &mdash; the funnel never presents the 30% federal claim as active. The incentive story is South Carolina's state tax credit (TC-38): <strong>25% of system cost, up to $3,500/year, 10-year carry-forward (max $35,000)</strong>, plus SC's solar property-tax exemption. Most competitor pages are still outdated on this &mdash; a differentiation opportunity.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. BRAND VOICE ===== -->
+  <section class="fade-section">
+    <div class="section-label">Section 2</div>
+    <h2>Brand Voice</h2>
+    <div class="card">
+      <p><strong>Tone:</strong> Confident, warm, plain-spoken, reassuring. SCSP sells empowerment, not technology. Conversational-professional with contractions and direct address. Proof style is concrete: DOE/Berkeley Labs home-value data, 25-year warranties, 35&ndash;40 year system life.</p>
+      <h3 style="margin-top: var(--space-lg);">Key phrases</h3>
+      <div class="voice-tags">
+        <span class="voice-tag">"The power is in your hands"</span>
+        <span class="voice-tag">"Energy independence has never been more affordable"</span>
+        <span class="voice-tag">"Free yourself from uncontrollable utility rates"</span>
+        <span class="voice-tag">"Educate, advise, activate and maintain"</span>
+        <span class="voice-tag">"Family-owned and operated"</span>
+        <span class="voice-tag">"Peace of mind"</span>
+        <span class="voice-tag">"We're with you every step of the way"</span>
+        <span class="voice-tag">"Hassle-free experience"</span>
+        <span class="voice-tag">"Sophisticated design for premium performance"</span>
+      </div>
+      <h3>What to avoid</h3>
+      <ul class="avoid-list">
+        <li><span class="x">&#10005;</span><span>High-pressure, door-knocker sales energy &mdash; their differentiator is the opposite</span></li>
+        <li><span class="x">&#10005;</span><span>Jargon-heavy engineering talk (kW, inverter specs) without translation</span></li>
+        <li><span class="x">&#10005;</span><span>Doom-based climate guilt &mdash; they sell savings, control, and pride, not fear</span></li>
+        <li><span class="x">&#10005;</span><span>The outdated 30% federal credit claim (expired Dec 31, 2025)</span></li>
+        <li><span class="x">&#10005;</span><span>Generic "go green" clich&eacute;s &mdash; the brand leans premium/craftsmanship, not granola</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 3. TEMPERATURE SEGMENTS ===== -->
+  <section class="fade-section">
+    <div class="section-label">Section 3</div>
+    <h2>Lead Temperature Segments</h2>
+    <p style="margin-bottom: var(--space-lg);">The quiz silently scores every lead into one of three bands. Temperature is <strong>internal only</strong> &mdash; quiz takers never see it. It controls which CTA and email track each lead receives.</p>
+    <div class="temp-grid">
+      <div class="temp-card hot">
+        <div class="temp-name">Hot &mdash; Ready to Buy</div>
+        <span class="temp-share">Est. 10&ndash;15% of quiz takers</span>
+        <h4>Pain points</h4>
+        <p>Another Dominion rate-hike bill just landed (SC rates up ~11% since 2020); already collected 1&ndash;2 quotes; confused by door-knocker claims; worried about missing SC tax-credit paperwork for this tax year.</p>
+        <h4>Desires</h4>
+        <p>A trustworthy local installer, a firm number, fast install, battery/backup pricing.</p>
+        <h4>Quiz signals</h4>
+        <ul>
+          <li>Bill over ~$200/mo</li>
+          <li>"Within 3 months" timeline</li>
+          <li>Already got quotes</li>
+          <li>Owns home, knows roof age</li>
+        </ul>
+      </div>
+      <div class="temp-card warm">
+        <div class="temp-name">Warm &mdash; Actively Considering</div>
+        <span class="temp-share">Est. 30&ndash;40% of quiz takers</span>
+        <h4>Pain points</h4>
+        <p>Believes solar could help but stuck on objections: financing confusion post-federal-credit, roof-damage fear, HOA approval anxiety, resale questions, skepticism about installers that fold and orphan customers.</p>
+        <h4>Desires</h4>
+        <p>Objection-by-objection reassurance, real local proof, a no-pressure way to see their numbers first.</p>
+        <h4>Nurture needs</h4>
+        <ul>
+          <li>SC 25% state credit mechanics</li>
+          <li>$0-down structure explained</li>
+          <li>Warranty + HOA process proof</li>
+          <li>Local case studies</li>
+        </ul>
+      </div>
+      <div class="temp-card cold">
+        <div class="temp-name">Cold &mdash; Problem-Aware</div>
+        <span class="temp-share">Est. 45&ndash;55% of quiz takers</span>
+        <h4>Pain points</h4>
+        <p>Bill keeps climbing and they don't know why; assumes solar is expensive, their roof won't work, it's a scam, or "the tax credit ended so I missed the boat"; hurricane-season outage anxiety with no plan.</p>
+        <h4>Desires</h4>
+        <p>Understand whether solar even makes sense for <em>their</em> house; lower bills; storm backup.</p>
+        <h4>Education needs</h4>
+        <ul>
+          <li>How SC net metering works</li>
+          <li>State incentives still exist in 2026</li>
+          <li>What $0-down actually means</li>
+          <li>Solar + home value, storm basics</li>
+        </ul>
+      </div>
+    </div>
+    <p class="temp-note">Score bands: Hot 80&ndash;100 &middot; Warm 50&ndash;79 &middot; Cold 0&ndash;49 (normalized 0&ndash;100 scale).</p>
+  </section>
+
+  <!-- ===== 4. PROFILES ===== -->
+  <section class="fade-section">
+    <div class="section-label">Section 4</div>
+    <h2>Result Profiles &mdash; the 5 Solar Paths</h2>
+    <p style="margin-bottom: var(--space-lg);">Every quiz taker is matched to one of five research-backed homeowner archetypes. Profiles drive the results page, service recommendations, and 10 personalized email blocks.</p>
+    <div class="profile-grid">
+      <div class="profile-card">
+        <div class="p-icon">&#9889;</div>
+        <h3>The Bill Slasher</h3>
+        <span class="slug">bill-slasher</span>
+        <h4>Who they are</h4>
+        <p>Budget-driven pragmatist; watches every utility bill; angry about rate hikes; wants payback math, not philosophy.</p>
+        <h4>Pain points</h4>
+        <p>$250+ summer bills (AC-heavy Lowcountry), rates rising faster than income, feels powerless against Dominion.</p>
+        <h4>Best fit</h4>
+        <p>$0-down grid-tied system sized to ~100% offset; net-metering kWh bank; SC 25% state credit.</p>
+        <h4>Messaging tone</h4>
+        <p>Numbers-first, no fluff. "Swap your power bill for a smaller solar bill." Payback timelines, before/after bills.</p>
+      </div>
+      <div class="profile-card">
+        <div class="p-icon">&#128275;</div>
+        <h3>The Energy Independent</h3>
+        <span class="slug">energy-independent</span>
+        <h4>Who they are</h4>
+        <p>Control-seeker; dislikes depending on the utility monopoly; DIY-curious; values ownership and self-sufficiency.</p>
+        <h4>Pain points</h4>
+        <p>"Uncontrollable rates," feeling captive to grid decisions; wants freedom more than savings.</p>
+        <h4>Best fit</h4>
+        <p>Solar + Enphase battery storage; system ownership (cash/loan) over lease; energy monitoring app.</p>
+        <h4>Messaging tone</h4>
+        <p>Empowerment language &mdash; "The power is in your hands," "free yourself from the grid." Autonomy, ownership, control.</p>
+      </div>
+      <div class="profile-card">
+        <div class="p-icon">&#127744;</div>
+        <h3>The Storm-Ready Protector</h3>
+        <span class="slug">storm-ready-protector</span>
+        <h4>Who they are</h4>
+        <p>Family-first planner in hurricane country; remembers recent outages; owns or has considered a generator.</p>
+        <h4>Pain points</h4>
+        <p>Hurricane-season anxiety, food spoilage, no AC or medical equipment during outages, generator noise and fuel hassle.</p>
+        <h4>Best fit</h4>
+        <p>Solar + battery backup packages; critical-load panel design.</p>
+        <h4>Messaging tone</h4>
+        <p>Security and preparedness, calm not fearmongering. "Keep the lights on when the Lowcountry loses power."</p>
+      </div>
+      <div class="profile-card">
+        <div class="p-icon">&#127807;</div>
+        <h3>The Green Legacy Builder</h3>
+        <span class="slug">green-legacy-builder</span>
+        <h4>Who they are</h4>
+        <p>Values-driven; wants their home to reflect environmental commitment; influenced by kids/grandkids; community-minded.</p>
+        <h4>Pain points</h4>
+        <p>Fears greenwashing and pushy sales; worries panels will look ugly on their historic-adjacent Charleston home.</p>
+        <h4>Best fit</h4>
+        <p>Sleek all-black Solaria/REC panels (aesthetics story), clean on-site energy; referral program participation.</p>
+        <h4>Messaging tone</h4>
+        <p>Pride and legacy &mdash; curb appeal, craftsmanship, doing right by the next generation. Never guilt.</p>
+      </div>
+      <div class="profile-card">
+        <div class="p-icon">&#128200;</div>
+        <h3>The Savvy Investor</h3>
+        <span class="slug">savvy-investor</span>
+        <h4>Who they are</h4>
+        <p>Sees the house as an asset; optimizes taxes; may sell within 5&ndash;10 years; reads the fine print.</p>
+        <h4>Pain points</h4>
+        <p>Post-federal-credit confusion ("is solar still worth it in 2026?"), wants proof value transfers at sale, wary of leases clouding title.</p>
+        <h4>Best fit</h4>
+        <p>Owned system with SC 25% credit + property-tax exemption; $15K home-value lift documentation; transferable warranties.</p>
+        <h4>Messaging tone</h4>
+        <p>ROI and asset language &mdash; appreciation, tax strategy, resale premium. Cite DOE/Berkeley Labs data.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. PSYCHOLOGICAL ANGLES ===== -->
+  <section class="fade-section">
+    <div class="section-label">Section 5</div>
+    <h2>Psychological Angles</h2>
+    <p style="margin-bottom: var(--space-lg);">Seven research-backed persuasion angles powering the funnel's copy, ads, and email sequences.</p>
+    <div class="angle"><div class="angle-num">1</div><div><h3>The Rate-Hike Escape Hatch</h3><p>SC electricity prices are up ~11% since 2020 and climbing as AI data centers strain the grid. Loss aversion + control.<span class="hook">"Dominion decides your rate. Unless you decide first."</span></p></div></div>
+    <div class="angle"><div class="angle-num">2</div><div><h3>"You Didn't Miss the Boat" (2026 incentive reframe)</h3><p>With the federal credit expired, cold prospects assume solar is dead. SC's 25% state credit + property-tax exemption + $0-down flip this. Curiosity + urgency without deception.<span class="hook">"The federal credit ended. South Carolina's didn't."</span></p></div></div>
+    <div class="angle"><div class="angle-num">3</div><div><h3>Local Family vs. the Sales Mills</h3><p>Consumer backlash against high-pressure solar sales is a documented 2026 trend. SCSP is family-owned, 4.51-rated, inspector-praised. Trust/authority + in-group.<span class="hook">"The solar company your neighbors actually recommend."</span></p></div></div>
+    <div class="angle"><div class="angle-num">4</div><div><h3>Hurricane-Season Resilience</h3><p>Coastal SC identity: outages aren't hypothetical. Solar + battery = quiet, fuel-free backup. Security + vivid imagery.<span class="hook">"When the next storm rolls up the coast, whose lights stay on?"</span></p></div></div>
+    <div class="angle"><div class="angle-num">5</div><div><h3>The Hidden Home-Value Play</h3><p>DOE/Berkeley Labs: ~$15,000 value lift, homes sell 20% faster. Investment framing beats expense framing.<span class="hook">"The only home upgrade that pays you monthly AND at closing."</span></p></div></div>
+    <div class="angle"><div class="angle-num">6</div><div><h3>Identity / Ownership Pride</h3><p>"Energy independence" as personal identity &mdash; producing your own power on your own roof. Self-determination; matches the existing brand line.<span class="hook">"The power is in your hands."</span></p></div></div>
+    <div class="angle"><div class="angle-num">7</div><div><h3>The Curb-Appeal Objection Killer</h3><p>Sleek all-black premium panels + hidden electrical runs, called out by a town inspector in a real review. Removes the aesthetic shame barrier in HOA-heavy Charleston suburbs.<span class="hook">"Solar that looks like it came with the house."</span></p></div></div>
+  </section>
+
+  <!-- ===== 6. SEO KEYWORDS ===== -->
+  <section class="fade-section">
+    <div class="section-label">Section 6</div>
+    <h2>SEO Keyword Landscape</h2>
+    <div class="estimate-note">
+      <strong>Note on data:</strong> live keyword tooling (DataForSEO) was unavailable during research, so all volumes, difficulty scores, and CPC figures below are <strong>estimates</strong> triangulated from Aurora Solar's published keyword data, EnergySage/SolarReviews market pages, and local-search benchmarks for a metro of Charleston's size. Treat them as directional ranges, not measured values.
+    </div>
+
+    <div class="table-title">Primary keywords</div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Keyword</th><th>Est. monthly volume</th><th>Est. difficulty</th><th>Intent</th><th>Est. CPC</th></tr></thead>
+        <tbody>
+          <tr><td>solar companies charleston sc</td><td>250&ndash;400</td><td>25&ndash;35</td><td>Commercial</td><td>$12&ndash;20</td></tr>
+          <tr><td>solar panels charleston sc</td><td>200&ndash;350</td><td>25&ndash;35</td><td>Commercial</td><td>$10&ndash;18</td></tr>
+          <tr><td>solar installers south carolina</td><td>300&ndash;500</td><td>30&ndash;40</td><td>Commercial</td><td>$10&ndash;16</td></tr>
+          <tr><td>south carolina solar tax credit</td><td>400&ndash;700</td><td>20&ndash;30</td><td>Informational</td><td>$4&ndash;8</td></tr>
+          <tr><td>solar panel cost south carolina</td><td>300&ndash;500</td><td>30&ndash;40</td><td>Commercial</td><td>$8&ndash;14</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-title">Secondary keywords</div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Keyword</th><th>Est. volume</th><th>Est. difficulty</th><th>Intent</th></tr></thead>
+        <tbody>
+          <tr><td>is solar worth it in south carolina</td><td>150&ndash;250</td><td>20&ndash;30</td><td>Informational</td></tr>
+          <tr><td>solar panels mount pleasant sc</td><td>50&ndash;120</td><td>15&ndash;25</td><td>Commercial</td></tr>
+          <tr><td>solar companies myrtle beach sc</td><td>100&ndash;200</td><td>20&ndash;30</td><td>Commercial</td></tr>
+          <tr><td>dominion energy net metering</td><td>150&ndash;300</td><td>20&ndash;30</td><td>Informational</td></tr>
+          <tr><td>sc solar incentives 2026</td><td>200&ndash;350</td><td>20&ndash;30</td><td>Informational</td></tr>
+          <tr><td>solar battery backup south carolina</td><td>80&ndash;150</td><td>15&ndash;25</td><td>Commercial</td></tr>
+          <tr><td>best solar companies in sc</td><td>150&ndash;250</td><td>30&ndash;40</td><td>Commercial</td></tr>
+          <tr><td>solar panel installation charleston</td><td>100&ndash;200</td><td>25&ndash;35</td><td>Transactional</td></tr>
+          <tr><td>$0 down solar south carolina</td><td>40&ndash;90</td><td>10&ndash;20</td><td>Transactional</td></tr>
+          <tr><td>solar for hurricanes backup power</td><td>50&ndash;120</td><td>10&ndash;20</td><td>Informational</td></tr>
+          <tr><td>do solar panels increase home value</td><td>1,000&ndash;2,000 (national)</td><td>35&ndash;45</td><td>Informational</td></tr>
+          <tr><td>solar panels and hoa rules sc</td><td>30&ndash;80</td><td>10&ndash;20</td><td>Informational</td></tr>
+          <tr><td>enphase battery installer near me</td><td>50&ndash;120</td><td>15&ndash;25</td><td>Transactional</td></tr>
+          <tr><td>commercial solar south carolina</td><td>60&ndash;120</td><td>20&ndash;30</td><td>Commercial</td></tr>
+          <tr><td>solar lease vs buy 2026</td><td>200&ndash;400 (national)</td><td>25&ndash;35</td><td>Informational</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-title">Long-tail opportunities (est. 10&ndash;70 searches/mo each, low difficulty)</div>
+    <div class="longtail">
+      <span>how much do solar panels cost in charleston sc</span>
+      <span>is solar still worth it after the tax credit expired</span>
+      <span>south carolina solar tax credit how to claim tc-38</span>
+      <span>does dominion energy buy back solar power</span>
+      <span>solar panels for beach houses south carolina</span>
+      <span>can my hoa stop me from getting solar in sc</span>
+      <span>do solar panels survive hurricanes</span>
+      <span>solar panel roof warranty leak protection</span>
+      <span>what happens to solar panels when i sell my house</span>
+      <span>solar kwh bank net metering explained</span>
+      <span>best solar battery for power outages sc</span>
+      <span>family owned solar company charleston</span>
+      <span>solar panels james island / west ashley / summerville</span>
+      <span>how long do solar panels last in coastal climate</span>
+      <span>salt air corrosion solar panels</span>
+      <span>prepaid solar lease vs ppa south carolina</span>
+      <span>solar without federal tax credit 2026 options</span>
+      <span>rec vs solaria panels review</span>
+      <span>enphase microinverters worth it</span>
+      <span>solar increases property taxes sc (answer: exempt)</span>
+      <span>average dominion energy bill charleston</span>
+      <span>one day solar installation how it works</span>
+      <span>solar referral program charleston</span>
+    </div>
+
+    <div class="table-title">Achievable wins (est. difficulty &lt; 40 and volume &gt; 100)</div>
+    <div class="card" style="font-size: 15.5px;">
+      south carolina solar tax credit (the quiz's natural traffic source) &middot; sc solar incentives 2026 &middot; is solar worth it in south carolina &middot; solar companies charleston sc &middot; solar panels charleston sc &middot; dominion energy net metering &middot; solar panel cost south carolina &middot; solar companies myrtle beach sc
+      <p style="margin-top: var(--space-md); font-size: 14.5px; color: var(--text-muted);">Intent mix across the ~45 researched terms: ~45% informational (the quiz funnel's hunting ground), ~40% commercial, ~12% transactional, ~3% navigational.</p>
+    </div>
+  </section>
+
+  <!-- ===== 7. COMPETITIVE LANDSCAPE ===== -->
+  <section class="fade-section">
+    <div class="section-label">Section 7</div>
+    <h2>Competitive Landscape</h2>
+    <div class="estimate-note">Qualitative matrix from EnergySage, SolarReviews, ConsumerAffairs, CNET, and Yelp listings for the Charleston market (traffic estimates unavailable).</div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Competitor</th><th>Type</th><th>Positioning</th><th>Strengths</th><th>Weaknesses vs. SCSP</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Palmetto</strong></td><td>National, Charleston-founded</td><td>Tech-forward "clean energy platform"</td><td>Huge SEO content moat, app, brand budget</td><td>Impersonal at install layer; subcontractor networks; no local family story</td></tr>
+          <tr><td><strong>Southern Current</strong></td><td>Regional (Charleston)</td><td>Commercial + residential, utility-scale credibility</td><td>Local, established, strong commercial book</td><td>Residential experience less personal; site geared to developers</td></tr>
+          <tr><td><strong>Alder Energy Systems</strong></td><td>Local (Charleston)</td><td>Veteran local installer, C&amp;I heavy</td><td>Longevity, engineering credibility</td><td>Dated marketing, weak consumer funnel</td></tr>
+          <tr><td><strong>Sunrun</strong></td><td>National</td><td>Leases/PPAs, brand awareness</td><td>TPO financing muscle post-ITC, ads everywhere</td><td>Well-documented service complaints; the "big solar" homeowners distrust</td></tr>
+          <tr><td><strong>Blue Raven Solar</strong></td><td>National</td><td>Sales-driven residential</td><td>Aggressive marketing, financing options</td><td>Door-knock reputation; backlash target</td></tr>
+          <tr><td><strong>Freedom Solar / Freedom Forever</strong></td><td>National</td><td>Cash-purchase value play</td><td>Price competitiveness</td><td>No Lowcountry identity; churn risk</td></tr>
+          <tr><td><strong>SC Solar Energy / Boss Energy</strong></td><td>Local boutiques</td><td>5-star Yelp shops</td><td>Reviews, price flexibility</td><td>Tiny marketing footprint &mdash; same weakness SCSP currently shares</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card" style="margin-top: var(--space-lg);">
+      <h3>Positioning opportunities</h3>
+      <p><strong>1. The trusted local alternative</strong> &mdash; occupy the gap between distrusted national sales mills and invisible mom-and-pop shops. <strong>2. 2026 incentive clarity</strong> &mdash; most competitor sites still tout the dead 30% federal credit; first honest mover wins search and trust. <strong>3. Storm resilience niche</strong> &mdash; no Charleston competitor owns "hurricane-ready solar + battery." <strong>4. Aesthetics/craftsmanship</strong> &mdash; the premium sleek-panel story for HOA-heavy, appearance-conscious suburbs is an unclaimed lane.</p>
+      <p style="margin-top: var(--space-md);"><strong>Open content lanes competitors ignore:</strong> HOA approval playbooks, hurricane/outage preparedness with battery sizing, salt-air coastal durability, post-federal-credit financing explainers, orphaned-system fears, home-resale-with-solar guides.</p>
+    </div>
+  </section>
+
+  <!-- ===== 8. MARKET OPPORTUNITY ===== -->
+  <section class="fade-section">
+    <div class="section-label">Section 8</div>
+    <h2>Market Opportunity</h2>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="num">6&ndash;10K</div><div class="label">Est. relevant searches/month in reach (state + metro)</div></div>
+      <div class="stat-card"><div class="num">&lt;2%</div><div class="label">SCSP's current share of local solar search traffic</div></div>
+      <div class="stat-card"><div class="num">15&ndash;40</div><div class="label">Est. qualified organic leads/month within 6&ndash;12 months</div></div>
+    </div>
+    <div class="card">
+      <p><strong>The gap:</strong> SCSP currently runs a thin 5-page brochure site with no blog and no city/incentive content &mdash; near-zero organic presence in a market with an estimated 6,000&ndash;10,000 relevant monthly searches. The quiz funnel targets the ~1,500&ndash;2,500 monthly informational searches ("is solar worth it in SC," "SC solar tax credit") that a brochure site can't convert.</p>
+      <p><strong>Why owned lead-gen matters now:</strong> self-qualified leads convert around 30% to close versus 5&ndash;15% for purchased shared leads, and industry customer-acquisition costs are projected to spike ~40% in 2026 (Wood Mackenzie) &mdash; making an owned funnel disproportionately valuable. SC remains a stable-net-metering growth state, and rising Dominion rates strengthen the savings story. The winners will be education-led installers with strong local trust: exactly the lane this funnel builds. Battery/storage upsell to the existing customer base is the compounding play (2026 growth is solar-plus-storage, not solar-only).</p>
+      <p style="font-size: 14.5px; color: var(--text-muted);">All figures are reasoned estimates; see the data note in Section 6.</p>
+    </div>
+  </section>
+
+  <!-- ===== 9. VISUAL IDENTITY ===== -->
+  <section class="fade-section">
+    <div class="section-label">Section 9</div>
+    <h2>Visual Identity</h2>
+    <p>Extracted from scspsolar.com computed styles. The funnel's design system is built directly from these brand colors and type choices.</p>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="chip" style="background:#F8AE42;"></div><div class="meta"><div class="name">Solar Gold</div><div class="hex">#F8AE42</div><div class="use">Primary accent, CTAs, highlights</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#E89A28;"></div><div class="meta"><div class="name">Gold Dark</div><div class="hex">#E89A28</div><div class="use">CTA hover state</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#A16207;"></div><div class="meta"><div class="name">Gold Deep</div><div class="hex">#A16207</div><div class="use">Accessible gold text on white</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#143957;"></div><div class="meta"><div class="name">Deep Navy</div><div class="hex">#143957</div><div class="use">Headings, dark sections, footer</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#1F4E75;"></div><div class="meta"><div class="name">Navy Light</div><div class="hex">#1F4E75</div><div class="use">Navy hover, gradients</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#2EA3F2;"></div><div class="meta"><div class="name">Sky Blue</div><div class="hex">#2EA3F2</div><div class="use">Sparing info accents</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#333333;"></div><div class="meta"><div class="name">Charcoal</div><div class="hex">#333333</div><div class="use">Primary text, text on gold</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#666666;"></div><div class="meta"><div class="name">Gray</div><div class="hex">#666666</div><div class="use">Body copy</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#FFF9F0; border-bottom:1px solid #E7E2D9;"></div><div class="meta"><div class="name">Warm Cream</div><div class="hex">#FFF9F0</div><div class="use">"Sunlit" alternate sections</div></div></div>
+    </div>
+    <div class="font-demo">
+      <div class="font-card">
+        <div class="label">Headings &mdash; Jost (Futura substitute)</div>
+        <div class="sample-h">The power is in your hands.</div>
+        <p style="font-size: 13.5px; margin-top: 8px; color: var(--text-muted);">Site uses licensed Futura Medium; Jost is the Google Fonts geometric equivalent.</p>
+      </div>
+      <div class="font-card">
+        <div class="label">Body &mdash; Open Sans</div>
+        <div class="sample-b">Answer 7 quick questions about your home, your bill, and your goals. No salesperson. No pressure. No pricing games.</div>
+        <p style="font-size: 13.5px; margin-top: 8px; color: var(--text-muted);">Matches the live site's body font exactly.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top: var(--space-lg);">
+      <h3>Imagery style</h3>
+      <p>Real installation photography &mdash; rooftop arrays on Lowcountry homes, portfolio galleries, aerial/drone shots. Partner and certification badge row (Enphase, REC, Solaria, Solar Insure, HomeAdvisor Elite, TrustedSite). Authentic-jobsite aesthetic, never stock renders.</p>
+    </div>
+  </section>
+
+  <footer>
+    SCSP Solar &middot; Quiz Funnel Research Report &middot; Prepared July 2026<br>
+    Research methods: website extraction + market research tools. Keyword figures are labeled estimates.
+  </footer>
+
+</div>
+</body>
+</html>
